@@ -1905,7 +1905,7 @@ async function editMine(){ if(busy||!sid) return; busy=true; // قبل المو�
   try{ await db.doc("reqs/"+sid).update({st:"cx"}); cart=lastCart.map(c=>({...c,sel:c.sel.slice()})); lastCart=[]; reqSt=""; edited=true; $("status").hidden=true; busy=false;
     await openOrder(); const nt=sheet.querySelector(".ednote"); A(nt,[{transform:"translateY(8px)",opacity:0},{transform:"none",opacity:1}],{duration:320}); }
   catch(e){ busy=false; show("ok","<span>"+L("e_late")+"</span>"); if(sheetOpen==="sent") paintSent(); } }
-async function sendReq(){ if(MENU) return sendTake(); if(!cart.length||busy) return; busy=true; const b=sheet.querySelector("[data-send]"); if(b) b.disabled=true;
+async function sendReq(){ if(MENU) return sendTake(); if(!cart.length||busy) return; if(dropOff()){ if(sheetOpen==="order") paintOrder(); return } busy=true; const b=sheet.querySelector("[data-send]"); if(b) b.disabled=true;
   try{ await db.doc("reqs/"+sid).set({uid,k:K,at:firebase.firestore.FieldValue.serverTimestamp(),sid:String((pub&&pub.sid)||""),total:cartT(),...(edited?{ed:true}:{}),
       items:cart.map(c=>({i:c.i,n:c.n,sel:c.sel,ex:c.ex,size:c.size,sg:c.sg??-1,q:c.q,note:c.note}))});
     lastSent=cart.map(c=>({label:c.label,q:c.q,p:r2(c.price*c.q)})); lastCart=cart.map(c=>({...c,sel:c.sel.slice()})); cart=[]; reqSt="wait"; edited=false; watchReq(); paintSent.gc=false; try{ if(!localStorage.getItem("kz-gcta-"+K)){ localStorage.setItem("kz-gcta-"+K,"1"); paintSent.gc=true; } }catch(e){} paintSent(); show("wait","<span>"+L("r_wait")+"</span>");
@@ -1999,7 +1999,7 @@ function paintTq(){ const en=lang==="en", st=tqState(), no=tqDoc?String(tqDoc.no
   <div class="tqinv"><small style="color:${T[3]}">${T[0]}</small><small>${en?"Invoice number":"رقم فاتورتك"}</small><b class="num">${esc(no)}</b><p>${T[1]}</p>${T[2]?`<small>${T[2]}</small>`:""}<span class="num">${r2(tot)}${RS}</span></div>
   <div class="sfoot">${st==="wait"?"":`<button class="sendb" data-tqnew><span class="t">${en?"New order":"طلب جديد"}</span></button>`}</div>`;
   if(sheetOpen==="tq") sheet.innerHTML=html; else openSheet("tq",html); sheetOpen="tq"; sheet.style.height=""; }
-async function sendTake(){ if(!cart.length||busy) return; busy=true; const b=sheet.querySelector("[data-send]"); if(b) b.disabled=true;
+async function sendTake(){ if(!cart.length||busy) return; if(dropOff()){ if(sheetOpen==="order") paintOrder(); return } busy=true; const b=sheet.querySelector("[data-send]"); if(b) b.disabled=true;
   try{ const ref=db.doc("counters/take"), no=await db.runTransaction(async tx=>{ const d=await tx.get(ref), k=((d.exists&&Number(d.data().n))||100)+1; tx.set(ref,{n:k}); return k; });
     const doc=await db.collection("treqs").add({uid,at:firebase.firestore.FieldValue.serverTimestamp(),no,total:cartT(),items:cart.map(c=>({i:c.i,n:c.n,sel:c.sel,ex:c.ex,size:c.size,sg:c.sg??-1,q:c.q,note:c.note}))});
     tqId=doc.id; try{ localStorage.setItem("kz-tq",tqId); }catch(e){} tqDoc={uid,no,total:cartT(),at:{toMillis:()=>Date.now()}}; cart=[]; watchTq.shown=false; watchTq(); busy=false; paintTq(); }
@@ -2049,7 +2049,7 @@ async function start(){
   try{
     firebase.initializeApp(CFG); db=firebase.firestore();
     for(let i=0;;i++){ try{ uid=(await firebase.auth().signInAnonymously()).user.uid; break }catch(e){ if(i>=3) throw e; await new Promise(r=>setTimeout(r,1200)); } }
-    lock(false); setTimeout(()=>{ if(!menuData&&!GV) menuNow().then(m=>{ if(!menuData) menuData=m }).catch(()=>{}) },300); // المنيو تتحمل من أول ما تفتح الصفحة
+    lock(false); if(!GV&&!(QV&&!valid)) watchMenu(); setTimeout(()=>{ if(!menuData&&!GV) menuNow().then(m=>{ if(!menuData) menuData=m }).catch(()=>{}) },300); // المنيو تتحمل من أول ما تفتح الصفحة
     if(GV&&!valid){ const go=()=>typeof GAME!=="undefined"?GAME.boot(G):setTimeout(go,50); go(); return } if(MENU){ if(tqId) watchTq(); setTimeout(()=>$("mbtn").click(),250); } if(QV&&!valid){ stickBoot(); return } if(!valid) return;
     $("gbtn").hidden=false;
     db.doc("pub/"+K).onSnapshot(d=>{ pub=d.exists?d.data():null; ended=!pub; if(ended&&QV){ location.replace("call.html?q="+QP); return } if(sheetOpen==="mine") setTimeout(openMine,0);
@@ -2068,7 +2068,7 @@ async function start(){
 const plain=v=>v==null?null:"stringValue" in v?v.stringValue:"integerValue" in v?Number(v.integerValue):"doubleValue" in v?v.doubleValue:"booleanValue" in v?v.booleanValue:"arrayValue" in v?(v.arrayValue.values||[]).map(plain):"mapValue" in v?Object.fromEntries(Object.entries(v.mapValue.fields||{}).map(([k,y])=>[k,plain(y)])):null;
 const last8=()=>{ const H=3600000, t=Date.now()+3*H; let e=t-t%(24*H)+8*H; if(t<e) e-=24*H; return e-3*H; }; // آخر الساعة ٨ الصبح بتوقيت السعودية
 const LOCK_T0=Date.UTC(2026,9,23,5); // قبل أول ٨ الصبح بعد التحديث: القسم مفتوح لو ما أحد قرر
-const stOf=nm=>RX.ly.test(nm)?7:RX.pp.test(nm)?6:RX.st.test(nm)?5:RX.dw.test(nm)?4:RX.ah.test(nm)?3:RX.fries.test(nm)?0:(RX.dog.test(nm)||RX.corn.test(nm))?1:2;
+const stOf=nm=>RX.bg.test(nm)?10:RX.hl.test(nm)?8:RX.ft.test(nm)?9:RX.ly.test(nm)?7:RX.pp.test(nm)?6:RX.st.test(nm)?5:RX.dw.test(nm)?4:RX.ah.test(nm)?3:RX.fries.test(nm)?0:(RX.dog.test(nm)||RX.corn.test(nm))?1:2;
 function prepMenu(x){ window.TRF=!!x&&x.trf!==false; if(!x||!Array.isArray(x.items)) return x; const lk=x.locks||{};
   const open=st=>{ const r=lk[st]; if(!r) return Date.now()<LOCK_T0; return !!r.open&&Number(r.at)>=last8(); };
   x.items=x.items.map(it=>{ const st=stOf(String(it.name||"")); return st!==2&&!open(st)?{...it,off:true,_soon:true}:it; }); return x; }
@@ -2085,6 +2085,14 @@ async function loadMenu0(){ // v119: كل محاولة لها حد، وآخر م
 }
 function cachedMenu(){ try{ const o=JSON.parse(localStorage.getItem("kz-menu")||"null"); if(o&&o.x&&Array.isArray(o.x.items)&&Date.now()-o.at<12*3600000) return prepMenu(o.x); }catch(e){} return null; }
 let menuLoading=null;
+function dropOff(){ const its=(menuData&&Array.isArray(menuData.items))?menuData.items:[]; if(!its.length||!cart.length) return 0; // v128: اللي انقفل قسمه ينشال من السلة
+  const bad=cart.filter(c=>{ const it=its.find(x=>x.name===c.n); return !it||it.off; }); if(!bad.length) return 0;
+  cart=cart.filter(c=>!bad.includes(c)); const nm=[...new Set(bad.map(c=>c.n))].join("، ");
+  show("ok","<span>"+(lang==="en"?"Removed from your cart (not available now): ":"انشال من سلتك لأنه مو متوفر الحين: ")+nm.replace(/[<>&]/g,"")+"</span>"); return bad.length; }
+function watchMenu(){ if(watchMenu.on||!db) return; watchMenu.on=true; // v128: المنيو تتحدث لحالها لو انقفل قسم أو صنف
+  db.doc("config/menu").onSnapshot(d=>{ if(!d.exists) return; const raw=d.data(); try{ localStorage.setItem("kz-menu",JSON.stringify({at:Date.now(),x:raw})) }catch(e){}
+    const m=prepMenu(raw), k=x=>(x&&x.items||[]).filter(i=>i.off).map(i=>i.name).join("|"), ch=k(m)!==k(menuData); menuData=m; const dr=dropOff();
+    if(ch||dr){ if(sheetOpen==="menu") paintMenu(); else if(sheetOpen==="order") paintOrder(); } },()=>{}); }
 function menuNow(){ if(menuData) return Promise.resolve(menuData); const c=cachedMenu(); if(!menuLoading) menuLoading=loadMenu().then(m=>{ menuData=m; return m }).finally(()=>{ menuLoading=null });
   if(c){ menuLoading.catch(()=>{}); return Promise.resolve(c); } return menuLoading; } // النسخة المحفوظة تفتح على طول، والجديدة تتحمل من وراه
 const RETRY=()=>`<br><br><button class="go" data-retrymenu style="max-width:240px;margin:0 auto">${lang==="en"?"Try again":"جرّب مرة ثانية"}</button>`;
