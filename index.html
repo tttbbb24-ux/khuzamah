@@ -2395,7 +2395,7 @@ try{const v=parseInt(localStorage.getItem("kz-station"),10); if(v>=0&&v<=2) mySt
 // نداء الزباين من ملصق الجلسة
 let reqs={}, reqsSeeded=false; const reqSeen=new Set();
 const liveReq=id=>{ const r=reqs[id], s=seats[id]; return !!(r&&!r.st&&s&&r.k===s.tok&&r.at&&Date.now()-tsMs(r.at)<60*60000) };
-function reqLines(r){ return (Array.isArray(r.items)?r.items:[]).slice(0,30).map(x=>{ let it=cfg.items[Number(x.i)]; if(!it||it.name!==x.n) it=cfg.items.find(y=>y.name===x.n); if(!it||it.off) return null;
+function reqLines(r){ return (Array.isArray(r.items)?r.items:[]).slice(0,30).map(x=>{ let it=cfg.items[Number(x.i)]; if(!it||it.name!==x.n) it=cfg.items.find(y=>y.name===x.n); if(!it||it.off||itemLocked(it)) return null; // v128: قسم مقفل ما ينقبل
   const sp=specFor(it.name), v={sel:Array.isArray(x.sel)?x.sel.map(Number).filter(n=>n>=0&&n<20):[],ex:!!x.ex,size:(["small","big","lf","coco","stv"].includes(x.size)||/^d?(m\d?)?$/.test(String(x.size||"")))?String(x.size||""):"",sg:[0,1,2,3].includes(Number(x.sg))?Number(x.sg):-1};
   const r=sp?resolve(sp,it,v):{name:it.name,price:Number(it.price),note:"",ok:true}; if(!r.ok) return null; const u=String(x.note||"").trim().slice(0,60); if(u) r.note=[r.note,u].filter(Boolean).join(" · ");
   return {it,r,q:Math.max(1,Math.min(20,Math.round(Number(x.q)||1)))} }).filter(Boolean); } // الأسعار من القائمة عندنا، مو من جوال الزبون
@@ -3703,7 +3703,7 @@ $("gate-form").addEventListener("submit",async e=>{
   }catch(err){ $("gate-msg").textContent=err&&err.code==="permission-denied"?"الرمز غلط":"ما قدرنا نتصل، حاول مرة ثانية"; gdots("bad"); anim($("gate-form"),[{transform:"none"},{transform:"translateX(-12px)"},{transform:"translateX(10px)"},{transform:"translateX(-6px)"},{transform:"none"}],{duration:420}); try{navigator.vibrate&&navigator.vibrate([60,40,60])}catch(x){} setTimeout(()=>{ $("gate-code").value=""; gdots() },DM(900)); }
   $("gate-btn").disabled=false;
 });
-const VER="v127";
+const VER="v128";
 function checkUpdate(){ // لو الجوال فاتح نسخة قديمة محفوظة، يحمّل الجديدة مباشرة
   fetch(location.pathname+"?t="+Date.now(),{cache:"no-store"}).then(r=>r.text()).then(t=>{
     const m=t.match(/const VER="([^"]+)"/);
