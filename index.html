@@ -93,6 +93,11 @@ button:disabled{opacity:.5;cursor:default}
 
 .logo{width:46px;height:46px;border-radius:12px;flex:none}
 .tiles{display:grid;grid-template-columns:repeat(3,1fr);gap:8px}
+.lyg{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;direction:ltr;margin-top:10px}
+.lyc{all:unset;box-sizing:border-box;cursor:pointer;min-height:64px;border-radius:14px;background:var(--card);border:1.5px solid var(--line);display:flex;align-items:center;justify-content:center;color:var(--ink)}
+.lyc b{font-size:26px}.lyc.e{border-style:dashed;background:transparent}.lyc.e small{color:var(--muted)}
+.lyc.on{border-color:var(--accent);box-shadow:0 0 0 2px var(--accent);background:color-mix(in srgb,var(--accent) 18%,var(--card))}
+.lyb{display:flex;flex-wrap:wrap;gap:8px;margin:14px 0}
 .tiles.cats{grid-template-columns:repeat(2,1fr);gap:10px}
 .tile{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2px;text-align:center;min-width:0;min-height:108px;
   padding:10px 6px;border-radius:14px;border:1.5px solid var(--line);background:var(--surface)}
@@ -1670,12 +1675,12 @@ const QD=["قطعة حامض حلو","قطعة حامض حار","قطعة حام
 const EXTRAS=["كتشب","شطة","كوكتيل","حمر","ثوم","كمون","ملح","فلفل أسود","جبنة"];
 const FLAV=["فراولة","حبحب","توت أزرق"];
 const CORN={small:5,big:10}, CODERED={plain:6,flav:12}, REDBULL={plain:15,flav:20}, KINZA={plain:3,ice:5};
-const RX={bg:/برجر|برقر/,dw:/(^|\s)[اأآ]شك(\s|$)|منت[وو]\s*(كذاب|[اأ]فغاني)|بليل[ةه]|بيتزا/,fries:/^(?!.*كرات).*(بطاطس(?!.*مشوي)|تشي?كن\s*فرايز)/,ah:/^(?!.*فت[ةه]\s*ورق).*(بطاطس.*مشوي|حبش|ورق\s*عنب|كرات|ملفوف|بصل\s*محشي)/,corn:/ذر[ةه]/,dog:/كورن|كباب/,cr:/كود\s*ري?د/,moj:/موهيتو/,pan:/بان\s*كيك/,rb:/ريد\s*بول/,kz:/كي?نز[ةها]/,st:/ساتي/,pp:/باني\s*بوري/,ly:/سينابون|فرابي|قهو[ةه]\s*تركي|قهو[ةه]\s*حلو|فشار|بشاميل|علب[ةه]\s*حامض|علب[ةه]\s*قمر|^قمر\s*الدين/,hl:/دل[ةه]\s*قهو|بسبوس|فت[ةه]\s*ورق/,ft:/نودلز|[اأإآ]ندومي|حلا\s*طبقات|^ديو$|^ببسي$/};
+const RX={fd:/كوكيز\s*محشي|ميني\s*كوكيز|ك[اأ]?س[اأ]?دي[اأ]|بريسكت|براوني/,bg:/برجر|برقر/,dw:/(^|\s)[اأآ]شك(\s|$)|منت[وو]\s*(كذاب|[اأ]فغاني)|بليل[ةه]|بيتزا/,fries:/^(?!.*كرات).*(بطاطس(?!.*مشوي)|تشي?كن\s*فرايز)/,ah:/^(?!.*فت[ةه]\s*ورق).*(بطاطس.*مشوي|حبش|ورق\s*عنب|كرات|ملفوف|بصل\s*محشي)/,corn:/ذر[ةه]/,dog:/كورن|كباب/,cr:/كود\s*ري?د/,moj:/موهيتو/,pan:/بان\s*كيك/,rb:/ريد\s*بول/,kz:/كي?نز[ةها]/,st:/ساتي/,pp:/باني\s*بوري/,ly:/سينابون|فرابي|قهو[ةه]\s*تركي|قهو[ةه]\s*حلو|فشار|بشاميل|علب[ةه]\s*حامض|علب[ةه]\s*قمر|^قمر\s*الدين/,hl:/دل[ةه]\s*قهو|بسبوس|فت[ةه]\s*ورق/,ft:/نودلز|[اأإآ]ندومي|حلا\s*طبقات|^ديو$|^ببسي$/};
 const SATAY={n:5,x:4,opts:["لحم","دجاج","قمبري","صوص لوز","سمبل حار"]}; const SATX=5, satT=n=>RX.st.test(n)?((String(n).match(/لحم|دجاج|[جق]مبري/)||[])[0]||""):""; // وجبات الساتي الثلاث، والسيخ الزايد من نفس النوع بـ٥ // ساتي علاء: ٥ أسياخ، والسيخ الزايد بـ٤
-const CATS=[["hot","المشروبات الحارة"],["cold","المشروبات الباردة"],["hookah","المعسلات"],["fries","البطاطس"],["corn","كورن دوق وذرة"],["ah","الحبش والبطاطس المشوية وورق العنب"],["dw","الأشك (داوود)"],["al","الساتي (علاء)"],["pp","باني بوري (منصور)"],["ly","قسم ليان"],["hl","قسم حلا"],["ft","قسم فتون"],["bg","البرجر (حسين)"],["nuts","المكسرات"],["sweet","الحلا"],["games","الألعاب"],["other","أخرى"]];
+const CATS=[["hot","المشروبات الحارة"],["cold","المشروبات الباردة"],["hookah","المعسلات"],["fries","البطاطس"],["corn","كورن دوق وذرة"],["ah","الحبش والبطاطس المشوية وورق العنب"],["dw","الأشك (داوود)"],["al","الساتي (علاء)"],["pp","باني بوري (منصور)"],["ly","قسم ليان"],["hl","قسم حلا"],["ft","قسم فتون"],["bg","البرجر (حسين)"],["fd","قسم فادي"],["nuts","المكسرات"],["sweet","الحلا"],["games","الألعاب"],["other","أخرى"]];
 function catOf(name){ // تخمين القسم من الاسم، للأصناف اللي ما لها قسم محفوظ
   const n=String(name);
-  if(RX.bg.test(n)) return "bg"; if(RX.hl.test(n)) return "hl"; if(RX.ft.test(n)) return "ft"; if(RX.ly.test(n)) return "ly"; if(RX.pp.test(n)) return "pp"; if(RX.st.test(n)) return "al";
+  if(RX.fd.test(n)) return "fd"; if(RX.bg.test(n)) return "bg"; if(RX.hl.test(n)) return "hl"; if(RX.ft.test(n)) return "ft"; if(RX.ly.test(n)) return "ly"; if(RX.pp.test(n)) return "pp"; if(RX.st.test(n)) return "al";
   if(RX.dw.test(n)) return "dw";
   if(RX.ah.test(n)) return "ah";
   if(/قمر\s*الدين|^علب[ةه]\s*حامض/.test(n)) return "nuts";
@@ -1704,7 +1709,7 @@ function icon(name){ const n=String(name); if(RX.st.test(n)) return "🍢"; if(R
   return "🍽️"; }
 const NPS=new Set("ashak balila baloot basbousa bechamel cheeseballs cheesemango cheesestraw cinnabon codered coffee cookies corn corncheetos corndog dallah dallahc dew fatteh frappe fries habash hookah hotchoc ice icedcoffee indshrimp jakaro karkade kcola kebabc kebabl kinza layers lemontea malfouf matcha mojito mtea noodles nuts onion pancake panipuri peachtea pepsi popcorn qamar qbox redbull satay sofa spuds sweetcof tea turkhaz turkish waraq water".split(" "));
 function photo(name){ const p=photo1(name); return p&&!/^n_/.test(p)&&NPS.has(p)?"n_"+p:p; } // v120: صور تطبيقنا نفس صور المنيو الجديدة
-function photo1(name){ const n=String(name); if(/دل[ةه]\s*قهو/.test(n)) return "n_dallahc"; if(/بسبوس/.test(n)) return "n_basbousa"; if(/فت[ةه]\s*ورق/.test(n)) return "n_fatteh"; if(/حلا\s*طبقات/.test(n)) return "n_layers"; if(/وجب[ةه]\s*نودلز/.test(n)) return "n_ndmeal"; if(/برجر|برقر/.test(n)) return /دجاج/.test(n)?"n_burgerchk":"n_burgerbeef"; if(/بيتزا/.test(n)) return /بيبر/.test(n)?"n_pizzapep":"n_pizzamarg"; if(/[اأإآ]ندومي.*(سادة|خضار)/.test(n)) return "n_indveg"; if(/[اأإآ]ندومي.*ربيان/.test(n)) return "n_indshrimp"; if(/^ديو$/.test(n)) return "n_dew"; if(/^ببسي$/.test(n)) return "n_pepsi"; if(/[اأإآ]ندومي/.test(n)) return "n_noodles"; if(/نودلز.*خضار/.test(n)) return "n_ndveg"; if(/كباب.*دجاج/.test(n)) return "n_kebabc"; if(/كباب/.test(n)) return "n_kebabl"; if(/بشاميل/.test(n)) return "n_bechamel"; if(/فرابي/.test(n)) return "n_frappe"; if(/قهو[ةه]\s*تركي.*بندق/.test(n)) return "n_turkhaz"; if(/قهو[ةه]\s*تركي/.test(n)) return "n_turkish"; if(/قهو[ةه]\s*حلو/.test(n)) return "n_sweetcof"; if(/نودلز/.test(n)) return "n_noodles"; if(/فشار/.test(n)) return "n_popcorn"; if(/ملفوف/.test(n)) return "n_malfouf"; if(/بصل\s*محشي/.test(n)) return "n_onion"; if(RX.pp.test(n)) return "n_panipuri"; if(/كرات/.test(n)) return "n_cheeseballs"; if(/سينابو?ن/.test(n)) return "n_cinnabon"; if(RX.st.test(n)) return "n_satay"; if(/هوت\s*شوك|كوكومون|cocoamon/i.test(n)) return "n_hotchoc"; if(/[آا]يس\s*تي.*ليمون/.test(n)) return "n_lemontea"; if(/[آا]يس\s*تي/.test(n)) return "peachtea"; if(/بليل/.test(n)) return "n_balila"; if(RX.dw.test(n)) return "ashak"; // صورة الصنف من مجلد img
+function photo1(name){ const n=String(name); if(RX.fd.test(n)) return /نوتيلا/.test(n)?"n_cknutella":/محشي.*بلجيك/.test(n)?"n_ckbelg":/محشي.*ريد/.test(n)?"n_ckrv":/ميني.*كلاسيك/.test(n)?"n_mcclassic":/ميني.*شوكو/.test(n)?"n_mcchoc":/ميني.*ريد/.test(n)?"n_mcrv":/براوني/.test(n)?"n_brownie":/بريسكت/.test(n)?"n_brisket":"n_quesadilla"; if(/بسبوس/.test(n)) return "n_basbousa2"; if(/دل[ةه]\s*قهو/.test(n)) return "n_dallahc"; if(/بسبوس/.test(n)) return "n_basbousa"; if(/فت[ةه]\s*ورق/.test(n)) return "n_fatteh"; if(/حلا\s*طبقات/.test(n)) return "n_layers"; if(/وجب[ةه]\s*نودلز/.test(n)) return "n_ndmeal"; if(/برجر|برقر/.test(n)) return /دجاج/.test(n)?"n_burgerchk":"n_burgerbeef"; if(/بيتزا/.test(n)) return /بيبر/.test(n)?"n_pizzapep":"n_pizzamarg"; if(/[اأإآ]ندومي.*(سادة|خضار)/.test(n)) return "n_indveg"; if(/[اأإآ]ندومي.*ربيان/.test(n)) return "n_indshrimp"; if(/^ديو$/.test(n)) return "n_dew"; if(/^ببسي$/.test(n)) return "n_pepsi"; if(/[اأإآ]ندومي/.test(n)) return "n_noodles"; if(/نودلز.*خضار/.test(n)) return "n_ndveg"; if(/كباب.*دجاج/.test(n)) return "n_kebabc"; if(/كباب/.test(n)) return "n_kebabl"; if(/بشاميل/.test(n)) return "n_bechamel"; if(/فرابي/.test(n)) return "n_frappe"; if(/قهو[ةه]\s*تركي.*بندق/.test(n)) return "n_turkhaz"; if(/قهو[ةه]\s*تركي/.test(n)) return "n_turkish"; if(/قهو[ةه]\s*حلو/.test(n)) return "n_sweetcof"; if(/نودلز/.test(n)) return "n_noodles"; if(/فشار/.test(n)) return "n_popcorn"; if(/ملفوف/.test(n)) return "n_malfouf"; if(/بصل\s*محشي/.test(n)) return "n_onion"; if(RX.pp.test(n)) return "n_panipuri"; if(/كرات/.test(n)) return "n_cheeseballs"; if(/سينابو?ن/.test(n)) return "n_cinnabon"; if(RX.st.test(n)) return "n_satay"; if(/هوت\s*شوك|كوكومون|cocoamon/i.test(n)) return "n_hotchoc"; if(/[آا]يس\s*تي.*ليمون/.test(n)) return "n_lemontea"; if(/[آا]يس\s*تي/.test(n)) return "peachtea"; if(/بليل/.test(n)) return "n_balila"; if(RX.dw.test(n)) return "ashak"; // صورة الصنف من مجلد img
   if(/^(?!علب).*قمر\s*الدين/.test(n)) return "qamar"; if(/علب[ةه]\s*قمر/.test(n)) return "qbox"; if(/^علب[ةه]\s*حامض/.test(n)) return "qbox";
   if(RX.ah.test(n)) return /حبش/.test(n)?AHIMG.habash:/عنب/.test(n)?AHIMG.waraq:AHIMG.spuds;
   if(/جلس[ةه]\s*زياد/.test(n)) return "sofa"; if(/كاس[ةه]\s*ثلج|^ثلج/.test(n)) return "ice";
@@ -1717,7 +1722,7 @@ function photo1(name){ const n=String(name); if(/دل[ةه]\s*قهو/.test(n)) r
   if(/قهوة|v\s*60|في\s*60/i.test(n)) return /بارد/.test(n)?"icedcoffee":"coffee";
   return ""; }
 const CAT_IMG={hot:"n_coffee",cold:"n_mojito",hookah:"n_hookah",fries:"n_fries",corn:"n_corndog",nuts:"n_nuts",sweet:"n_cookies",games:"n_baloot",other:"",food:"n_fries",sn:"n_cookies"};
-const GROUPS=[["hot","الحارة",["hot"]],["cold","الباردة",["cold"]],["games","الألعاب",["games"]],["hookah","المعسلات",["hookah"]],["food","المأكولات",["bg","hl","ft","fries","corn","ah","dw","al","pp","ly"]],["sn","الحلا والمكسرات",["sweet","nuts"]],["other","أخرى",["other"]]]; // ترتيب العرض بس، الأقسام الداخلية ما تغيّرت
+const GROUPS=[["hot","الحارة",["hot"]],["cold","الباردة",["cold"]],["games","الألعاب",["games"]],["hookah","المعسلات",["hookah"]],["food","المأكولات",["fd","bg","hl","ft","fries","corn","ah","dw","al","pp","ly"]],["sn","الحلا والمكسرات",["sweet","nuts"]],["other","أخرى",["other"]]]; // ترتيب العرض بس، الأقسام الداخلية ما تغيّرت
 const grpOf=k=>(GROUPS.find(g=>g[0]===k||g[2].includes(k))||GROUPS[GROUPS.length-1])[0];
 const SUBS={hot:[["spec","القهوة المختصة","Specialty coffee"],["arab","القهوة العربية والتركية","Arabic & Turkish coffee"],["tea","الشاي","Tea"],["hoth","المشروبات الساخنة الأخرى","Other hot drinks"]],
  cold:[["sig","مشروبات خزامى الخاصة","Khuzamah signature drinks"],["icoff","القهوة المثلجة","Iced coffee"],["energy","مشروبات الطاقة","Energy drinks"],["soda","المشروبات الغازية","Soft drinks"],["water","المياه والثلج","Water & ice"]],
@@ -1733,7 +1738,7 @@ function guessSub(n,g){ n=String(n); // v120: القسم الفرعي من ال�
 const subOfG=(it,g)=>{ const L=SUBS[g]||[]; return L.some(s=>s[0]===it.sub)?it.sub:guessSub(it.name,g); };
 const subOf=it=>subOfG(it,grpOf(itemCat(it)));
 let MVIEW="p"; try{ MVIEW=localStorage.getItem("kz-mv")==="t"?"t":"p"; }catch(e){}
-const SECS=[[0,"🍟","البطاطس"],[1,"🌭","الكورن دوق والذرة"],[3,"🥔","قسم أحمد"],[4,"🥟","قسم داوود"],[5,"🍢","قسم علاء"],[6,"🥟","قسم منصور"],[7,"☕","قسم ليان"],[8,"🍯","قسم حلا"],[9,"🍜","قسم فتون"],[10,"🍔","قسم حسين"]]; // الأقسام اللي تنقفل وتنفتح
+const SECS=[[0,"🍟","البطاطس"],[1,"🌭","الكورن دوق والذرة"],[3,"🥔","قسم أحمد"],[4,"🥟","قسم داوود"],[5,"🍢","قسم علاء"],[6,"🥟","قسم منصور"],[7,"☕","قسم ليان"],[8,"🍯","قسم حلا"],[9,"🍜","قسم فتون"],[10,"🍔","قسم حسين"],[11,"🍪","قسم فادي"]]; // الأقسام اللي تنقفل وتنفتح
 const last8=()=>{ const H=3600000, t=Date.now()+3*H; let e=t-t%(24*H)+8*H; if(t<e) e-=24*H; return e-3*H; }; // آخر ٨ الصبح بتوقيت السعودية
 const LOCK_T0=Date.UTC(2026,9,23,5); // قبل أول ٨ الصبح بعد التحديث: مفتوح لو ما أحد قرر
 const secOpen=st=>{ const r=cfg.locks&&cfg.locks[st]; if(!r) return Date.now()<LOCK_T0; return !!r.open&&Number(r.at)>=last8(); };
@@ -2050,7 +2055,7 @@ function qittaHtml(id){ const q=view.q, C=qCalc(id), paidN=Object.keys(q.paid).l
   <p class="empty" style="text-align:center;font-size:13px">الأرقام مقرّبة لأقرب ريال، ومجموعها نفس المطلوب. لمن يدفع الكل يتقفل الحساب.</p>`; }
 
 /* ---------- v41: المزيد ---------- */
-const ICO={menu:'<path d="M20 12l-8 8-9-9V3h8z"/><circle cx="7.5" cy="7.5" r="1.5"/>',log:'<circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/>',users:'<circle cx="9" cy="8" r="3.5"/><path d="M2.5 20a6.5 6.5 0 0 1 13 0M16 4.5a3.5 3.5 0 0 1 0 7M18 14a6 6 0 0 1 3.5 6"/>',me:'<circle cx="12" cy="8" r="4"/><path d="M4 21a8 8 0 0 1 16 0"/>',
+const ICO={grid:'<rect x="3" y="3" width="7" height="7" rx="1.5"/><rect x="14" y="3" width="7" height="7" rx="1.5"/><rect x="3" y="14" width="7" height="7" rx="1.5"/><rect x="14" y="14" width="7" height="7" rx="1.5"/>',menu:'<path d="M20 12l-8 8-9-9V3h8z"/><circle cx="7.5" cy="7.5" r="1.5"/>',log:'<circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/>',users:'<circle cx="9" cy="8" r="3.5"/><path d="M2.5 20a6.5 6.5 0 0 1 13 0M16 4.5a3.5 3.5 0 0 1 0 7M18 14a6 6 0 0 1 3.5 6"/>',me:'<circle cx="12" cy="8" r="4"/><path d="M4 21a8 8 0 0 1 16 0"/>',
   push:'<path d="M6 9a6 6 0 1 1 12 0c0 6 2.5 7.5 2.5 7.5h-17S6 15 6 9"/><path d="M10 20a2 2 0 0 0 4 0"/>',calls:'<path d="M7 11V6a2 2 0 1 1 4 0v5M11 10V4.5a2 2 0 1 1 4 0V10M15 10V6.5a2 2 0 1 1 4 0V14a7 7 0 0 1-7 7h-1a7 7 0 0 1-6-3.4L3 14.5a1.8 1.8 0 0 1 3-2L7 14"/>',
   sound:'<path d="M4 9v6h4l5 4V5L8 9z"/><path d="M16.5 8.5a5 5 0 0 1 0 7M19 6a8.5 8.5 0 0 1 0 12"/>',mute:'<path d="M4 9v6h4l5 4V5L8 9z"/><path d="M17 9l5 6M22 9l-5 6"/>',
   moon:'<path d="M20 14.5A8 8 0 0 1 9.5 4a8 8 0 1 0 10.5 10.5z"/>',sun:'<circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/>',
@@ -2073,7 +2078,7 @@ function moreHtml(){ const hasW=Object.values(users).some(u=>u.role==="waiter");
   return `<div class="phead"><div class="meta"><b>المزيد</b><span>${esc((me&&me.name)||"")}${me&&me.name?" · "+ROLE(me):""}</span></div>${xBtn}</div>
   <div class="gt">${P()?"الإدارة":"حسابي"}</div><div class="grp">${STL()?li("log","#3b82f6","سجل قسمي","كل حركة في "+({0:"البطاطس",1:"الكورن دوق",3:"قسمك"}[me.station]||"قسمك"),"log"):""}${P()?li("menu","#f59e0b","الأصناف والأسعار","تعديل المنيو","settings")+li("log","#3b82f6","السجل","مين سوّى إيش ومتى","log")+li("users","#8b5cf6","المستخدمين والصلاحيات",legacy?"لسه ما تفعّلوا":"الشباب ورموزهم","who")+(hasW&&!legacy?li("shift","#14b8a6","دوام العمال","الحضور والانصراف","shift"):""):li("me","#8b5cf6","حسابي","رمز الدخول والخروج","who")}</div>
   <div class="gt">الأقسام</div><div class="grp">${li("menu","#ef4444","البطاطس والكورن",SECS.map(([st,,t])=>t.replace("الكورن دوق والذرة","الكورن")+(secOpen(st)?" مفتوح":" مقفل")).join(" · "),"secs")}</div>
-  ${OPS()?`<div class="gt">الجلسات</div><div class="grp">${li("night","#7c3aed","تقفيل الليلة",openAll().length?openAll().length+" مفتوحة الحين":"كلها مقفلة","night")}${li("hung","#d97706","جلسات معلقة",hungIds.length?hungIds.length+" ما تقفلت":"ما في شي","hung")}${P()?li("qr","#f59e0b","ملصقات الجلسات","باركود ثابت على كل جلسة · طباعة","sticks"):""}</div>`:""}
+  ${OPS()?`<div class="gt">الجلسات</div><div class="grp">${li("night","#7c3aed","تقفيل الليلة",openAll().length?openAll().length+" مفتوحة الحين":"كلها مقفلة","night")}${li("hung","#d97706","جلسات معلقة",hungIds.length?hungIds.length+" ما تقفلت":"ما في شي","hung")}${P()?li("qr","#f59e0b","ملصقات الجلسات","باركود ثابت على كل جلسة · طباعة","sticks")+li("grid","#0ea5e9","ترتيب الجلسات","غيّر أماكن الجلسات في الشاشة","lay"):""}</div>`:""}
   <div class="gt">التنبيهات</div><div class="grp">${pushOn?li("push","#ef4444","إشعارات والجوال مقفل","مفعّلة","pushon",true):li("push","#ef4444","إشعارات والجوال مقفل",pushLabel(),"pushon")}${P()&&!legacy?li("calls","#10b981","نداء الزباين من الجلسات",callsOff?"موقّف":"شغال","calltoggle",!callsOff):""}${li(muted?"mute":"sound","#ec4899","صوت التنبيه",muted?"مكتوم":"شغال","mute",!muted)}</div>
   <div class="gt">الشكل</div><div class="grp">${li(theme==="dark"?"moon":"sun","#6366f1","المظهر",theme==="dark"?"ليلي":"نهاري","theme",theme==="dark")}</div>
   <p class="empty" style="text-align:center">النسخة ${VER}</p>`; }
@@ -2228,17 +2233,29 @@ function peHtml(id){ const e=view.pe; if(!e||!P()) return ""; const s=seats[id];
 const peBtn=(attrs)=>P()?`<button class="pe" ${attrs} aria-label="تعديل السعر">✎</button>`:"";
 
 /* ---------- الرئيسية ---------- */
-const LAYOUT=[5,6,17,4,7,16,3,8,15,2,9,14,1,10,13,0,11,12], LAYMAX=17; // ترتيب الجلسات على الأرض، صف صف من اليسار (0 = خانة فاضية)
+const LAY0=[5,6,17,4,7,16,3,8,15,2,9,14,1,10,13,0,11,12]; // الترتيب القديم، صف صف من اليسار (0 = خانة فاضية)
+const LAY129=[0,11,12,5,6,17,4,7,16,3,8,15,2,9,14,1,10,13]; // v129: ١١ و١٢ انتقلوا فوق ٦ و١٧
+const layOk=L=>Array.isArray(L)&&L.length>0&&L.length%3===0&&L.length<=90&&L.every(n=>Number.isInteger(n)&&n>=0&&n<=60)&&new Set(L.filter(n=>n>0)).size===L.filter(n=>n>0).length;
+const layArr=()=>layOk(cfg&&cfg.layout)?cfg.layout:LAY0; // v129: الترتيب ينحفظ في المنيو ويتغير من «ترتيب الجلسات»
 function allSeatIds(){ // null = خانة فاضية تحفظ مكانها في الشبكة
-  const live=n=>n>0&&(n<=cfg.count||seats[sid(n)]);
-  const ids=LAYOUT.map(n=>live(n)?sid(n):null);
+  const L=layArr(), inL=new Set(L.filter(n=>n>0)), live=n=>n>0&&(n<=cfg.count||seats[sid(n)]);
+  const ids=L.map(n=>live(n)?sid(n):null);
   const extra=new Set();
-  for(let i=LAYMAX+1;i<=cfg.count;i++)extra.add(sid(i));
-  Object.keys(seats).forEach(k=>{if(seatNo(k)>LAYMAX)extra.add(k)});
+  for(let i=1;i<=cfg.count;i++) if(!inL.has(i)) extra.add(sid(i));
+  Object.keys(seats).forEach(k=>{ const n=seatNo(k); if(n>0&&!inL.has(n)) extra.add(k) });
   return ids.concat([...extra].sort());
 }
-const STATIONS=[["طلبات البطاطس",n=>RX.fries.test(n)],["طلبات الكورن دوق والذرة",n=>RX.dog.test(n)||RX.corn.test(n)],["طلبات الترك",()=>true],["طلبات أحمد",n=>RX.ah.test(n)],["طلبات داوود",n=>RX.dw.test(n)],["طلبات علاء",n=>RX.st.test(n)],["طلبات منصور",n=>RX.pp.test(n)],["طلبات ليان",n=>RX.ly.test(n)],["طلبات حلا",n=>RX.hl.test(n)],["طلبات فتون",n=>RX.ft.test(n)],["طلبات حسين",n=>RX.bg.test(n)]];
-const stationOf=name=>{ const n=String(name||""); return RX.bg.test(n)?10:RX.hl.test(n)?8:RX.ft.test(n)?9:RX.ly.test(n)?7:RX.pp.test(n)?6:RX.st.test(n)?5:RX.dw.test(n)?4:RX.ah.test(n)?3:STATIONS.findIndex(x=>x[1](n)); }; // قسم أحمد رقمه ٣ عشان طلبات الترك القديمة تبقى ٢
+function layHtml(){ const L=view.lay, sel=view.sel, outs=[]; for(let i=1;i<=cfg.count;i++) if(!L.includes(i)) outs.push(i);
+  const cell=(n,i)=>`<button class="lyc${n?"":" e"}${sel===i?" on":""}" data-act="laycell" data-i="${i}">${n?`<b class="num">${n}</b>`:`<small>فاضي</small>`}</button>`;
+  return `<div class="phead"><div class="meta"><b>ترتيب الجلسات</b><span>نفس شكل الجلسات على الأرض</span></div>${xBtn}</div>
+  <p class="empty">${sel==null?"اضغط جلسة، بعدين اضغط المكان اللي تبغاه. لو فيه جلسة تتبادل معها، ولو فاضي تنتقل له.":"<b style=\"color:var(--ink)\">"+(typeof sel==="string"?"جلسة "+sel.slice(1):"جلسة "+(L[sel]||"—"))+"</b> · اضغط المكان الجديد"}</p>
+  <div class="lyg">${L.map(cell).join("")}</div>
+  ${outs.length?`<div class="gt" style="margin-top:12px">جلسات برا الشبكة</div><div class="lyg">${outs.map(n=>`<button class="lyc${sel==="x"+n?" on":""}" data-act="layout" data-n="${n}"><b class="num">${n}</b></button>`).join("")}</div>`:""}
+  <div class="lyb"><button class="ghost" data-act="layrow" data-w="top">+ صف فوق</button><button class="ghost" data-act="layrow" data-w="bot">+ صف تحت</button><button class="ghost" data-act="laytrim">شيل الصفوف الفاضية</button></div>
+  <button class="primary wide" data-act="laysave" ${view.dirty?"":"disabled"}>احفظ الترتيب</button>
+  <button class="ghost wide" data-act="layreset" style="margin-top:8px">ارجع للترتيب الأصلي</button>`; }
+const STATIONS=[["طلبات البطاطس",n=>RX.fries.test(n)],["طلبات الكورن دوق والذرة",n=>RX.dog.test(n)||RX.corn.test(n)],["طلبات الترك",()=>true],["طلبات أحمد",n=>RX.ah.test(n)],["طلبات داوود",n=>RX.dw.test(n)],["طلبات علاء",n=>RX.st.test(n)],["طلبات منصور",n=>RX.pp.test(n)],["طلبات ليان",n=>RX.ly.test(n)],["طلبات حلا",n=>RX.hl.test(n)],["طلبات فتون",n=>RX.ft.test(n)],["طلبات حسين",n=>RX.bg.test(n)],["طلبات فادي",n=>RX.fd.test(n)]];
+const stationOf=name=>{ const n=String(name||""); return RX.fd.test(n)?11:RX.bg.test(n)?10:RX.hl.test(n)?8:RX.ft.test(n)?9:RX.ly.test(n)?7:RX.pp.test(n)?6:RX.st.test(n)?5:RX.dw.test(n)?4:RX.ah.test(n)?3:STATIONS.findIndex(x=>x[1](n)); }; // قسم أحمد رقمه ٣ عشان طلبات الترك القديمة تبقى ٢
 let actx=null, muted=false, prevPend=null, timesSeeded=false; const alerted=new Set();
 try{muted=localStorage.getItem("kz-mute")==="1"}catch(e){}
 document.addEventListener("click",()=>{ // المتصفح ما يسمح بالصوت إلا بعد أول ضغطة
@@ -2339,10 +2356,10 @@ let me=null, legacy=false, users={}, codeOwners={}, logs=[];
 const P=()=>!!me&&me.role==="partner";
 const CA=()=>!!me&&me.role==="cashier"; // الكاشير: يشتغل مثل الشريك بس بدون الملخص والمستخدمين والسجل والأسعار
 const OPS=()=>P()||CA();
-const STL=()=>!!me&&!P()&&me.role==="station"&&[0,1,3,4,5,6,7,8,9,10].includes(me.station); // صاحب القسم يشوف سجل قسمه
-const ROLE=u=>u.role==="partner"?"شريك":u.role==="cashier"?"كاشير":u.role==="waiter"?"عامل":u.station===0?"قسم البطاطس":u.station===3?"قسم أحمد":u.station===4?"قسم داوود":u.station===5?"قسم علاء":u.station===6?"قسم منصور":u.station===7?"قسم ليان":u.station===8?"قسم حلا":u.station===9?"قسم فتون":u.station===10?"قسم حسين":"قسم الكورن دوق والذرة";
+const STL=()=>!!me&&!P()&&me.role==="station"&&[0,1,3,4,5,6,7,8,9,10,11].includes(me.station); // صاحب القسم يشوف سجل قسمه
+const ROLE=u=>u.role==="partner"?"شريك":u.role==="cashier"?"كاشير":u.role==="waiter"?"عامل":u.station===0?"قسم البطاطس":u.station===3?"قسم أحمد":u.station===4?"قسم داوود":u.station===5?"قسم علاء":u.station===6?"قسم منصور":u.station===7?"قسم ليان":u.station===8?"قسم حلا":u.station===9?"قسم فتون":u.station===10?"قسم حسين":u.station===11?"قسم فادي":"قسم الكورن دوق والذرة";
 const PRESET=[["ريان","partner"],["زهير","partner"],["بكري","partner"],["عز الدين","partner"],["سعيد","s0"],["سمعة","s0"],["فادي","s1"]];
-const roleFields=v=>v==="partner"?{role:"partner"}:v==="c"?{role:"cashier"}:v==="w"?{role:"waiter"}:{role:"station",station:v==="s1"?1:v==="s3"?3:v==="s4"?4:v==="s5"?5:v==="s6"?6:v==="s7"?7:v==="s8"?8:v==="s9"?9:v==="s10"?10:0};
+const roleFields=v=>v==="partner"?{role:"partner"}:v==="c"?{role:"cashier"}:v==="w"?{role:"waiter"}:{role:"station",station:v==="s1"?1:v==="s3"?3:v==="s4"?4:v==="s5"?5:v==="s6"?6:v==="s7"?7:v==="s8"?8:v==="s9"?9:v==="s10"?10:v==="s11"?11:0};
 const digits=x=>String(x).replace(/[٠-٩]/g,d=>"٠١٢٣٤٥٦٧٨٩".indexOf(d)).trim();
 const BY=()=>({...(window.PAYVIA&&Date.now()-window.PAYVIA.at<60000?{via:window.PAYVIA.v}:{}),by:(me&&me.id)||"",byName:(me&&me.name)||""});
 const SECF=()=>secOnly()?{sec:me.station}:{}; // الحساب اللي ياخذه صاحب القسم: الكاش يبقى معه، مو في درج الترك
@@ -2562,7 +2579,7 @@ function renderMain(){
   $("fab").hidden=!me||mainTab!=="seats";
   const stations=STATIONS;
   const buckets=stations.map(()=>[]); pend.forEach(g=>buckets[stationOf(g.o.name)].push(g));
-  $("stpick").innerHTML=[["الكل",-1],["البطاطس",0],["الكورن دوق",1],["أحمد",3],["داوود",4],["علاء",5],["منصور",6],["ليان",7],["حلا",8],["فتون",9],["حسين",10],["الترك",2]].map(([t,k])=>`<button class="chip ${myStation===k?"on":""}" data-act="station" data-k="${k}">${t}${k>=0&&buckets[k].length?` <span class="num">${cnt(buckets[k])}</span>`:""}</button>`).join("");
+  $("stpick").innerHTML=[["الكل",-1],["البطاطس",0],["الكورن دوق",1],["أحمد",3],["داوود",4],["علاء",5],["منصور",6],["ليان",7],["حلا",8],["فتون",9],["حسين",10],["فادي",11],["الترك",2]].map(([t,k])=>`<button class="chip ${myStation===k?"on":""}" data-act="station" data-k="${k}">${t}${k>=0&&buckets[k].length?` <span class="num">${cnt(buckets[k])}</span>`:""}</button>`).join("");
   $("wait").innerHTML=stations.map(([t],k)=>myStation>=0&&myStation!==k?"":`<h3 class="cat st ${buckets[k].length?"hot":""}">${t} <span class="num">${cnt(buckets[k])}</span></h3>`+
     (buckets[k].length?buckets[k].map(g=>g.bk?batchRow(g):(({o,q})=>
     `<div class="wsw" ${mine(o.name)&&ownLine(o)?`data-sw="${esc(o.id)}"`:""}><div class="swipebg">🗑 حذف</div><div class="fg"><div class="wrow ${isLate(o)?"late":""} ${waitSeeded&&!seenWait.has(o.id)?"pop":""}"><span class="who num">${esc(lab(o.seat))}</span>
@@ -2688,6 +2705,7 @@ function renderSheet0(){
     <div class="bill">${notes.length?notes.map(x=>`<div class="r"><span>${esc(x.text)}</span><span class="q num">${tclock(x.at)}</span><button class="nx" data-act="notedel" data-n="${x.id}" aria-label="حذف الإشعار">✕</button></div>`).join(""):`<div class="r"><span class="q">ما في إشعارات من يوم فتحت التطبيق.</span><span></span></div>`}</div>`;
   else if(view.kind==="more") p.innerHTML=moreHtml();
   else if(view.kind==="sticks") p.innerHTML=sticksHtml();
+  else if(view.kind==="lay") p.innerHTML=layHtml();
 }
 function freeHtml(id){ const r=rsv(id); // تصميم ٩: زرين كبار، والمجانية والحجز روابط تحت
   return `<div class="phead"><span class="big num">${seatNo(id)}</span><div class="meta"><b>${r?"جلسة محجوزة":"جلسة فاضية"}</b><span>اختر نوع الجلسة ويبدأ الوقت</span></div>${xBtn}</div>
@@ -2886,7 +2904,7 @@ function closeBill(id,pay,ov,vv){
     toast((take?"تقفل حساب السفري "+(s.tno||""):"تقفل حساب الجلسة "+seatNo(id))+" · "+(ov&&ov.qitta?"قطة على "+ov.qitta.n:{cash:"كاش",card:"شبكة",split:"مقسوم",comp:"ضيافة"}[pay]));
   });
 }
-const SECN={0:"البطاطس",1:"الكورن دوق",3:"قسم أحمد",4:"قسم داوود",5:"قسم علاء",6:"قسم منصور",7:"قسم ليان",8:"قسم حلا",9:"قسم فتون",10:"قسم حسين"};
+const SECN={0:"البطاطس",1:"الكورن دوق",3:"قسم أحمد",4:"قسم داوود",5:"قسم علاء",6:"قسم منصور",7:"قسم ليان",8:"قسم حلا",9:"قسم فتون",10:"قسم حسين",11:"قسم فادي"};
 function secPayHtml(id){ // v93: صاحب القسم يشوف أصنافه بس ويحاسب عليها
   const s=seats[id], take=s.type==="take", L=groupOrders(myOpen(id)), due=myDue(id), others=r2(fee(id)+itemsTotal(id)-due);
   return `<div class="phead"><span class="big num">${esc(lab(id))}</span><div class="meta"><b>حساب ${esc(SECN[me.station]||"قسمك")}</b><span>${take?"سفري":"الجلسة "+seatNo(id)} · أصنافك بس</span></div>${xBtn}</div>
@@ -2941,7 +2959,7 @@ function usersHtml(){
   <h2>مستخدم جديد</h2>
   <div class="set"><div class="row item">
     <input class="nm" id="nu-name" placeholder="الاسم" aria-label="الاسم" autocomplete="off">
-    <select id="nu-role" aria-label="الدور"><option value="partner">شريك</option><option value="c">كاشير (حساب بدون ملخص ولا إدارة)</option><option value="s0">قسم البطاطس</option><option value="s1">قسم الكورن دوق والذرة</option><option value="s3">قسم أحمد (الحبش والمشوية وورق العنب)</option><option value="s4">قسم داوود (الأشك)</option><option value="s5">قسم علاء (الساتي)</option><option value="s6">قسم منصور (باني بوري)</option><option value="s7">قسم ليان</option><option value="s8">قسم حلا (القهوة والبسبوسة والفتة)</option><option value="s9">قسم فتون (الأندومي وحلا الطبقات والغازيات)</option><option value="s10">قسم حسين (البرجر)</option><option value="w">عامل (يفتح جلسات ويسجل طلبات)</option></select>
+    <select id="nu-role" aria-label="الدور"><option value="partner">شريك</option><option value="c">كاشير (حساب بدون ملخص ولا إدارة)</option><option value="s0">قسم البطاطس</option><option value="s1">قسم الكورن دوق والذرة</option><option value="s3">قسم أحمد (الحبش والمشوية وورق العنب)</option><option value="s4">قسم داوود (الأشك)</option><option value="s5">قسم علاء (الساتي)</option><option value="s6">قسم منصور (باني بوري)</option><option value="s7">قسم ليان</option><option value="s8">قسم حلا (القهوة والبسبوسة والفتة)</option><option value="s9">قسم فتون (الأندومي وحلا الطبقات والغازيات)</option><option value="s10">قسم حسين (البرجر)</option><option value="s11">قسم فادي (الكوكيز المحشي والكساديا والبريسكت)</option><option value="w">عامل (يفتح جلسات ويسجل طلبات)</option></select>
     <input class="nm num" id="nu-code" inputmode="numeric" autocomplete="off" placeholder="الرمز (4 إلى 8 أرقام)" aria-label="الرمز">
     <button class="ghost" data-act="uadd">أضف</button></div></div>
   ${legacy?`<div class="notice">بعد التفعيل ينلغي الرمز المشترك، وكل جوال (حتى هذا) يطلب الرمز الشخصي. تأكد إنك حافظ رمزك قبل ما تضغط.</div>
@@ -2995,7 +3013,7 @@ function payHtml(id){
     <button class="ghost" id="pay-split" data-act="paid" data-pay="split" ${c.splitOk?"":"disabled"}>${splitLabel(c)}</button></div>
   ${part||!P()?"":`<button class="link ${sure==="comp"?"sure":""}" data-act="comp">${sure==="comp"?"اضغط مرة ثانية: ضيافة، يتقفل بدون حساب":"🎁 ضيافة (بدون حساب)"}</button>`}`;
 }
-const SGROUPS=[{t:"البطاطس",f:n=>RX.fries.test(n)},{t:"الكورن دوق والذرة",f:n=>RX.dog.test(n)||RX.corn.test(n)},{t:"باقي الأصناف",f:n=>!RX.ah.test(n)&&!RX.dw.test(n)&&!RX.st.test(n)&&!RX.pp.test(n)&&!RX.ly.test(n)&&!RX.hl.test(n)&&!RX.ft.test(n)&&!RX.bg.test(n)},{t:"قسم أحمد",f:n=>RX.ah.test(n)},{t:"قسم داوود",f:n=>RX.dw.test(n)},{t:"قسم علاء",f:n=>RX.st.test(n)},{t:"قسم منصور",f:n=>RX.pp.test(n)},{t:"قسم ليان",f:n=>RX.ly.test(n)},{t:"قسم حلا",f:n=>RX.hl.test(n)},{t:"قسم فتون",f:n=>RX.ft.test(n)},{t:"قسم حسين",f:n=>RX.bg.test(n)}];
+const SGROUPS=[{t:"البطاطس",f:n=>RX.fries.test(n)},{t:"الكورن دوق والذرة",f:n=>RX.dog.test(n)||RX.corn.test(n)},{t:"باقي الأصناف",f:n=>!RX.ah.test(n)&&!RX.dw.test(n)&&!RX.st.test(n)&&!RX.pp.test(n)&&!RX.ly.test(n)&&!RX.hl.test(n)&&!RX.ft.test(n)&&!RX.bg.test(n)&&!RX.fd.test(n)},{t:"قسم أحمد",f:n=>RX.ah.test(n)},{t:"قسم داوود",f:n=>RX.dw.test(n)},{t:"قسم علاء",f:n=>RX.st.test(n)},{t:"قسم منصور",f:n=>RX.pp.test(n)},{t:"قسم ليان",f:n=>RX.ly.test(n)},{t:"قسم حلا",f:n=>RX.hl.test(n)},{t:"قسم فتون",f:n=>RX.ft.test(n)},{t:"قسم حسين",f:n=>RX.bg.test(n)},{t:"قسم فادي",f:n=>RX.fd.test(n)}];
 function saleDetail(x){ const r=(a,b,c)=>`<div class="r ${c||""}"><span>${a}</span><span class="num">${b}</span></div>`, its=x.items||[];
   return `<div class="bill" style="flex:1 1 100%;margin-top:6px">
   ${r("حاسب",esc(x.byName||"بدون اسم")+" · "+tclock(x.closedAt))}${x.startedAt?r(x.type==="take"?"انفتح":"دخل",tclock(x.startedAt)+(x.minutes?" · جلس "+clock(Number(x.minutes)||0):"")):""}
@@ -3006,11 +3024,12 @@ function saleDetail(x){ const r=(a,b,c)=>`<div class="r ${c||""}"><span>${a}</sp
   ${Number(x.disc)>0?r("خصم","− "+money(Number(x.disc)),"sub"):""}${r("المجموع",money(Number(x.total||0)),"tot")}</div>`; }
 const T114=Date.UTC(2026,10,23,19,0); // قبل رفع v114 كان النودلز عند ليان
 const T126=Date.UTC(2026,10,27,18,20); // قبل رفع v126 كان السينابون عند الترك
+const T130=Date.UTC(2026,11,3,15,50); // v130: الكساديا قبلها كانت تنحسب على الترك
 const T127=Date.UTC(2026,10,28,19,0); // قبل رفع v127 كانت البيتزا عند الترك
-const sgi=(n,at)=>Number(at)>0&&Number(at)<T114&&/نودلز/.test(n)?7:Number(at)>0&&Number(at)<T127&&/بيتزا/.test(n)?2:Number(at)>0&&Number(at)<T126&&/سينابون/.test(n)?SGROUPS.findIndex(x=>x.f("قهوة اليوم")):SGROUPS.findIndex(x=>x.f(n));
+const sgi=(n,at)=>Number(at)>0&&Number(at)<T130&&/ك[اأ]?س[اأ]?دي[اأ]/.test(n)?2:Number(at)>0&&Number(at)<T114&&/نودلز/.test(n)?7:Number(at)>0&&Number(at)<T127&&/بيتزا/.test(n)?2:Number(at)>0&&Number(at)<T126&&/سينابون/.test(n)?SGROUPS.findIndex(x=>x.f("قهوة اليوم")):SGROUPS.findIndex(x=>x.f(n));
 function summarize(S){ // يحسب أرقام يوم من قائمة حساباته
   const z=()=>({cash:0,card:0,none:0}), g=SGROUPS.map(()=>({})), gp=SGROUPS.map(z), pay=z(), fp=z();
-  let VIA={rj:0,bq:0}; let tot=0, discSum=0, compN=0, compV=0, compU=0; const freeN=S.filter(x=>x.type==="free").length, sc=[0,1,2,3,4,5,6,7,8,9,10].map(z);
+  let VIA={rj:0,bq:0}; let tot=0, discSum=0, compN=0, compV=0, compU=0; const freeN=S.filter(x=>x.type==="free").length, sc=[0,1,2,3,4,5,6,7,8,9,10,11].map(z);
   S.forEach(s=>{
     const its=s.items||[], fee0=Number(s.fee||0), itemsSum=its.reduce((a,o)=>a+Number(o.price||0)*qty(o),0), gross=s.gross!=null?Number(s.gross):fee0+itemsSum;
     if(s.pay==="comp"){compN++;compV+=gross;return}
@@ -3032,7 +3051,7 @@ function summarize(S){ // يحسب أرقام يوم من قائمة حسابا�
   const raw=i=>{const p={...gp[i]}; if(i===2){p.cash+=fp.cash;p.card+=fp.card;p.none+=fp.none} return p};
   // نقرّب نصيب كل قسم لأقرب ريال، والمجموع يبقى نفسه
   const rnd=(vals,target)=>{ const fl=vals.map(Math.floor); let left=Math.round(target)-fl.reduce((a,b)=>a+b,0); vals.map((v,i)=>[v-fl[i],i]).sort((a,b)=>b[0]-a[0]).forEach(([,i])=>{ if(left>0){fl[i]++;left--} }); return fl; };
-  const P=[0,1,2,3,4,5,6,7,8,9,10].map(raw), sum=p=>p.cash+p.card+p.none, shares=rnd(P.map(sum),P.reduce((a,p)=>a+sum(p),0));
+  const P=[0,1,2,3,4,5,6,7,8,9,10,11].map(raw), sum=p=>p.cash+p.card+p.none, shares=rnd(P.map(sum),P.reduce((a,p)=>a+sum(p),0));
   const parts=P.map((p,i)=>{ const c=Math.round(p.cash), n=Math.round(p.none); return {cash:c,none:n,card:shares[i]-c-n}; });
   Object.values(g).forEach(G=>Object.values(G).forEach(x=>x.sum=Math.round(x.sum)));
   const feesR=Math.round(fp.cash+fp.card+fp.none);
@@ -3040,7 +3059,7 @@ function summarize(S){ // يحسب أرقام يوم من قائمة حسابا�
   return {VIA,g,pay,fp,tot,discSum,compN,compV,compU,freeN,fees:feesR,part:i=>parts[i],shares,held,heldSum,owe};
 }
 function settleHtml(R){ // تسوية آخر الليل: كل قسم كم باع، كم معه كاش، وكم له من الترك
-  const L=[0,1,3,4,5,6,7,8,9,10].filter(i=>R.shares[i]>0.004||R.held[i]>0.004); if(!L.length) return "";
+  const L=[0,1,3,4,5,6,7,8,9,10,11].filter(i=>R.shares[i]>0.004||R.held[i]>0.004); if(!L.length) return "";
   return `<div class="bill" style="margin-top:8px"><div class="r tot"><span>🤝 تسوية الأقسام</span><span></span></div>${L.map(i=>`<div class="r"><span>${SECN[i]}<br><span class="q" style="font-size:12.5px">باع ${r2(R.shares[i])} · معه كاش ${r2(R.held[i])}</span></span><span class="num" style="color:${R.owe[i]>=0?"var(--green)":"var(--red)"}">${R.owe[i]>=0?"له "+money(R.owe[i]):"عليه "+money(-R.owe[i])}</span></div>`).join("")}<div class="r sub"><span>«له» يعطيه الترك · «عليه» يرجّعه للترك</span><span></span></div></div>`; }
 function closeCalc(R){ const c=view.closing||{}, fl=num(view.float!=null?view.float:c.float), cnt=view.count!=null?view.count:(c.counted!=null?c.counted:""), has=String(cnt)!=="", exp=r2(fl+R.pay.cash-(R.heldSum||0));
   return {fl,cnt,has,exp,diff:has?r2(num(cnt)-exp):0}; }
@@ -3069,7 +3088,7 @@ function summaryHtml(){
   const week=view.week?`<h2>آخر 7 أيام</h2><div class="bill">${[0,-1,-2,-3,-4,-5,-6].map(n=>{const d=dayShift(TODAY,n);return `<button class="r" style="width:100%" data-act="sday" data-d="${d}"><span>${n===0?"اليوم":esc(dayLabel(d))}</span><span class="num">${money(view.week[d]||0)}</span></button>`}).join("")}
     ${row("مجموع الأسبوع",money(Object.values(view.week).reduce((a,b)=>a+b,0)),"tot")}</div>`:"";
   if(!live&&!view.sales) return `<div class="phead"><div class="meta"><b>ملخص ${esc(dayLabel(day))}</b><span>جاري التحميل…</span></div>${xBtn}</div><div class="stiles"><div class="stile big sk" style="height:120px"></div><div class="stile sk" style="height:80px"></div><div class="stile sk" style="height:80px"></div><div class="stile sk" style="height:80px;grid-column:span 2"></div></div>`;
-  const secs=[["🍟 البطاطس","#f59e0b"],["🌽 الكورن دوق والذرة","#ef8a3c"],["🧉 الترك (الجلسات والمشروبات)","var(--accent)"],["🥔 قسم أحمد","#b45309"],["🥟 قسم داوود","#0d9488"],["🍢 قسم علاء","#be123c"],["🥟 قسم منصور","#6d28d9"],["☕ قسم ليان","#0369a1"],["🍯 قسم حلا","#a16207"],["🍜 قسم فتون","#c2410c"],["🍔 قسم حسين","#b91c1c"]];
+  const secs=[["🍟 البطاطس","#f59e0b"],["🌽 الكورن دوق والذرة","#ef8a3c"],["🧉 الترك (الجلسات والمشروبات)","var(--accent)"],["🥔 قسم أحمد","#b45309"],["🥟 قسم داوود","#0d9488"],["🍢 قسم علاء","#be123c"],["🥟 قسم منصور","#6d28d9"],["☕ قسم ليان","#0369a1"],["🍯 قسم حلا","#a16207"],["🍜 قسم فتون","#c2410c"],["🍔 قسم حسين","#b91c1c"],["🍪 قسم فادي","#a16207"]];
   const secDet=i=>{ const rows=Object.entries(R.g[i]).sort((a,b)=>b[1].q-a[1].q), p=R.part(i);
     return (i===2&&R.fees>0.004?`<span class="r2"><span>الجلسات</span><span class="num">${money(R.fees)}</span></span>`:"")+rows.map(([n,x])=>`<span class="r2"><span>${esc(n)} <small style="display:inline">× ${x.q}</small></span><span class="num">${money(x.sum)}</span></span>`).join("")+`<span class="r2"><span>كاش · شبكة</span><span class="num">${r2(p.cash)} · ${r2(p.card)}</span></span>`; };
   const pill=diffPill(K);
@@ -3080,7 +3099,7 @@ function summaryHtml(){
     <div class="stile"><small>💵 كاش</small><b class="num" style="color:var(--green)">${money(R.pay.cash)}</b></div>
     <div class="stile"><small>💳 شبكة</small><b class="num" style="color:var(--blue)">${money(R.pay.card)}</b></div>${R.VIA&&(R.VIA.rj||R.VIA.bq)?`<div class="stile"><small>الراجحي</small><b class="num" style="color:#7c86ff">${money(R.VIA.rj)}</b></div><div class="stile"><small>برق</small><b class="num">${money(R.VIA.bq)}</b></div>`:""}
     ${R.pay.none>0.004?`<div class="stile" style="grid-column:span 2"><small>غير محدد</small><b class="num">${money(R.pay.none)}</b></div>`:""}
-    ${[0,1,3,4,5,6,7,8,9,10,2].map(i=>`<button class="stile sec" style="--c:${secs[i][1]};" data-act="ssec" data-i="${i}"><small>${secs[i][0]}</small><b class="num">${money(R.shares[i])}</b>${view.sec===i?secDet(i):`<small style="font-size:11.5px">اضغط للتفاصيل</small>`}</button>`).join("")}
+    ${[0,1,3,4,5,6,7,8,9,10,11,2].map(i=>`<button class="stile sec" style="--c:${secs[i][1]};" data-act="ssec" data-i="${i}"><small>${secs[i][0]}</small><b class="num">${money(R.shares[i])}</b>${view.sec===i?secDet(i):`<small style="font-size:11.5px">اضغط للتفاصيل</small>`}</button>`).join("")}
   </div>
   ${R.discSum>0.004||R.freeN||R.compN||R.compU?`<div class="bill">${R.discSum>0.004?row("خصومات انعطت (مخصومة من الأرقام)",money(R.discSum),"sub"):""}${R.freeN?row(`جلسات مجانية: ${R.freeN}`,"","sub"):""}${R.compN||R.compU?row(`ضيافة: ${[R.compN?R.compN+" حساب كامل":"",R.compU?R.compU+" حبة":""].filter(Boolean).join(" و")}، قيمتها`,money(R.compV),"sub"):""}</div>`:""}
   <div class="drawer"><div class="row"><b style="flex:1;font-size:16px">💵 الدرج</b><span id="cl-diff">${pill}</span></div>
@@ -3104,7 +3123,7 @@ function summaryHtml(){
   ${week}`;
 }
 const LK=[["add","➕ إضافة"],["del","🗑 حذف"],["srv","✓ نزل"],["unsrv","↩︎ ما نزل"],["pay","💳 حساب"],["undo","⟲ تراجع"],["edit","✎ تعديل"]], LKN=Object.fromEntries(LK);
-const LSEC=[[2,"🪑 الجلسات"],[0,"🍟 البطاطس"],[1,"🌭 الكورن دوق"],[3,"🥔 أحمد"],[4,"🥟 داوود"],[5,"🍢 علاء"],[6,"🥟 منصور"],[7,"☕ ليان"],[8,"🍯 حلا"],[9,"🍜 فتون"],[10,"🍔 حسين"]];
+const LSEC=[[2,"🪑 الجلسات"],[0,"🍟 البطاطس"],[1,"🌭 الكورن دوق"],[3,"🥔 أحمد"],[4,"🥟 داوود"],[5,"🍢 علاء"],[6,"🥟 منصور"],[7,"☕ ليان"],[8,"🍯 حلا"],[9,"🍜 فتون"],[10,"🍔 حسين"],[11,"🍪 فادي"]];
 function logKind(t){ t=String(t||""); // الحركات القديمة ما فيها نوع: نعرفه من الكلام
   if(/^تراجع|بعد ما انقفلت|^رجّع .*(متوفر|للأصلي)/.test(t)) return /متوفر|للأصلي/.test(t)?"edit":"undo";
   if(/^رجّع ما نزل/.test(t)) return "unsrv"; if(/^نزّل/.test(t)) return "srv";
@@ -3151,7 +3170,7 @@ function monthHtml(){
   <div class="strip"><div><b class="num">${money(R.tot)}</b><span>دخل الشهر</span></div><div><b class="num">${dl.length}</b><span>يوم شغل</span></div><div><b class="num">${dl.length?money(R.tot/dl.length):"—"}</b><span>متوسط اليوم</span></div></div>
   ${S.length?`<h2>كل الدخل</h2><div class="bill">${row("المجموع",money(R.tot),"tot")}${row("كاش",money(R.pay.cash),"sub")}${row("شبكة",money(R.pay.card),"sub")}
     ${R.discSum>0.004?row("خصومات انعطت",money(R.discSum),"sub"):""}${R.compV>0.004?row("ضيافة قيمتها",money(R.compV),"sub"):""}${best?row("أعلى يوم: "+esc(dayLabel(best)),money(days[best]),"sub"):""}</div>
-  <h2>نصيب كل قسم</h2><div class="bill">${row("البطاطس",money(R.shares[0]))}${row("الكورن دوق والذرة",money(R.shares[1]))}${row("الترك (منها الجلسات "+r2(R.fees)+")",money(R.shares[2]))}${row("قسم أحمد",money(R.shares[3]))}${row("قسم داوود",money(R.shares[4]))}${row("قسم علاء",money(R.shares[5]))}${row("قسم منصور",money(R.shares[6]))}${row("قسم ليان",money(R.shares[7]))}${row("قسم حلا",money(R.shares[8]))}${row("قسم فتون",money(R.shares[9]))}${row("قسم حسين",money(R.shares[10]))}</div>
+  <h2>نصيب كل قسم</h2><div class="bill">${row("البطاطس",money(R.shares[0]))}${row("الكورن دوق والذرة",money(R.shares[1]))}${row("الترك (منها الجلسات "+r2(R.fees)+")",money(R.shares[2]))}${row("قسم أحمد",money(R.shares[3]))}${row("قسم داوود",money(R.shares[4]))}${row("قسم علاء",money(R.shares[5]))}${row("قسم منصور",money(R.shares[6]))}${row("قسم ليان",money(R.shares[7]))}${row("قسم حلا",money(R.shares[8]))}${row("قسم فتون",money(R.shares[9]))}${row("قسم حسين",money(R.shares[10]))}${row("قسم فادي",money(R.shares[11]))}</div>
   <h2>أكثر 10 أصناف دخلاً</h2><div class="bill">${top.map(([n,x])=>row(`${esc(n)} <span class="q num">× ${x.q}</span>`,money(x.sum))).join("")}</div>
   <h2>الأيام</h2><p class="empty">اضغط اليوم عشان تفتح ملخصه.</p><div class="bill">${dl.map(d=>`<button class="r" style="width:100%" data-act="sday" data-d="${d}"><span>${esc(dayLabel(d))}</span><span class="num">${money(days[d])}</span></button>`).join("")}</div>`
   :`<p class="empty">ما في حسابات في هذا الشهر.</p>`}`;
@@ -3252,6 +3271,20 @@ document.addEventListener("click",e=>{
   if(["night","hung","qclose","qdetail","qcancel"].includes(a)&&!OPS()) return;
   if(a==="night") return openSheet({kind:"night"});
   if(a==="sticks"){ stickEnsure(); return openSheet({kind:"sticks"}) }
+  if(a==="lay"){ if(!P()) return; return openSheet({kind:"lay",lay:layArr().slice(),sel:null,dirty:false}) }
+  if(view&&view.kind==="lay"&&/^lay/.test(a)){ if(!P()) return; const L=view.lay, re=()=>{ const sc=$("panel").scrollTop; renderSheet(); $("panel").scrollTop=sc };
+    if(a==="laycell"){ const i=+b.dataset.i, sel=view.sel;
+      if(sel==null){ if(L[i]) view.sel=i; return re() }
+      if(typeof sel==="string"){ const n=+sel.slice(1); L[i]=n; view.sel=null; view.dirty=true; return re() } // من برا الشبكة: اللي كان هنا يطلع برا
+      if(sel===i){ view.sel=null; return re() } [L[sel],L[i]]=[L[i],L[sel]]; view.sel=null; view.dirty=true; return re() }
+    if(a==="layout"){ const k="x"+b.dataset.n; view.sel=view.sel===k?null:k; return re() }
+    if(a==="layrow"){ const z=[0,0,0]; if(b.dataset.w==="top") L.unshift(...z); else L.push(...z); if(typeof view.sel==="number"&&b.dataset.w==="top") view.sel+=3; view.dirty=true; return re() }
+    if(a==="laytrim"){ const out=[]; for(let r=0;r<L.length;r+=3){ const row=L.slice(r,r+3); if(row.some(Boolean)) out.push(...row) } view.lay=out.length?out:[0,0,0]; view.sel=null; view.dirty=true; return re() }
+    if(a==="layreset"){ view.lay=LAY0.slice(); view.sel=null; view.dirty=true; return re() }
+    if(a==="laysave"){ const out=[]; for(let r=0;r<L.length;r+=3){ const row=L.slice(r,r+3); if(row.some(Boolean)||out.length) out.push(...row) } while(out.length>3&&!out.slice(-3).some(Boolean)) out.splice(-3);
+      if(!layOk(out)) return toast("الترتيب فيه مشكلة، رتّبه مرة ثانية");
+      return run("cfg",async()=>{ await db.doc("config/menu").update({layout:out}); cfg={...cfg,layout:out}; logIt("غيّر ترتيب الجلسات"); closeSheet(); renderMain(); toast("✓ انحفظ ترتيب الجلسات") }); }
+    return }
   if(a==="stkprint") return printSticks(b.dataset.id?[b.dataset.id]:null);
   if(a==="stknew"){ const sid0=b.dataset.id; if(!P()||!sid0) return; if(view.cf!==sid0){ view.cf=sid0; return renderSheet() } view.cf="";
     return run("stk:"+sid0,async()=>{ await db.doc("config/sticks").set({[sid0]:newTok()},{merge:true}); logIt("غيّر باركود ملصق الجلسة "+seatNo(sid0)); toast("✓ انعمل باركود جديد للجلسة "+seatNo(sid0)+" · الملصق القديم وقف، اطبع الجديد"); }); }
@@ -3551,7 +3584,7 @@ document.addEventListener("click",e=>{
     it.feat=!it.feat; const sc=$("panel").scrollTop, ss=$("sheet").scrollTop; renderSheet(); $("panel").scrollTop=sc; $("sheet").scrollTop=ss; return toast(it.feat?"⭐ "+(it.name||"الصنف")+" صار مميز · اضغط حفظ":(it.name||"الصنف")+" طلع من المميز · اضغط حفظ") }
   if(a==="savecfg"){
     const n=x=>{const v=parseFloat(String(x).replace(",","."));return isFinite(v)&&v>=0?v:null};
-    const out={...(cfg.promo?{promo:cfg.promo}:{}),...(cfg.locks?{locks:cfg.locks}:{}),...(typeof cfg.trf==="boolean"?{trf:cfg.trf}:{}),mig:cfg.mig||0,hour:n(draft.hour),open:n(draft.open),count:Math.round(n(draft.count)||0),
+    const out={...(cfg.promo?{promo:cfg.promo}:{}),...(cfg.locks?{locks:cfg.locks}:{}),...(layOk(cfg.layout)?{layout:cfg.layout}:{}),...(typeof cfg.trf==="boolean"?{trf:cfg.trf}:{}),mig:cfg.mig||0,hour:n(draft.hour),open:n(draft.open),count:Math.round(n(draft.count)||0),
       items:draft.items.map(i=>({name:String(i.name).trim(),price:n(i.price),cat:itemCat(i),...(i.sub?{sub:i.sub}:{}),...(i.top?{top:true}:{}),...(i.nw?{nw:true}:{}),...(i.off?{off:true}:{}),...(Array.isArray(i.xoff)&&i.xoff.length?{xoff:i.xoff}:{}),...(i.feat?{feat:true}:{})})).filter(i=>i.name)};
     if(out.hour===null||out.open===null||out.count<1||out.count>60||out.items.some(i=>i.price===null)){toast("راجع الأسعار وعدد الجلسات (من 1 إلى 60)");return}
     return run("cfg",async()=>{await db.doc("config/menu").set(out);closeSheet();toast("انحفظ");logIt("عدّل الأصناف أو الأسعار")});
@@ -3563,7 +3596,7 @@ function refresh(){renderMain(); const ae=document.activeElement, typing=ae&&ae.
 function dead(e){ $("notice").hidden=false;$("notice").textContent="انقطع الاتصال بالبيانات. حدّث الصفحة." }
 const CFG={apiKey:"AIzaSyDL7CEqeKrh5QRFV1xWVma6AcsX4wsHKVo",authDomain:"khuzama-8a568.firebaseapp.com",projectId:"khuzama-8a568",storageBucket:"khuzama-8a568.firebasestorage.app",messagingSenderId:"153820191466",appId:"1:153820191466:web:2c1afd8b1a9bbf56481593"};
 let fdb=null, uid=null;
-const MIG=39, FEATMAX=6; let migrating=false;
+const MIG=40, FEATMAX=6; let migrating=false;
 function migrate(){ // تعديلات قائمة الأصناف، كل خطوة تنفذ مرة وحدة
   const m=cfg.mig||0; if(migrating||m>=MIG) return; migrating=true;
   let items=cfg.items.map(i=>({...i}));
@@ -3637,7 +3670,11 @@ if(m<24&&!items.some(i=>/شاهي\s*مغرب/.test(i.name))) items.push({name:"�
     else { const k=items.indexOf(pz); items.splice(k,1); const j=at("","مكرونة بشاميل لحم مفروم"); items.splice(j<0?items.length:j,0,pz); pz.nw=true; }
     put({name:"بيتزا نابولي بيبروني",price:20,cat:"dw",sub:"main",nw:true},"بيتزا نابولي مارجريتا"); } // v127: برجر حسين، بيتزا نابولي لداوود، أندومي سادة لفتون
   if(m<20&&cfg.count<17) cfg.count=17; // جلستين جديدة: ١١ تحت النص و١٢ تحت اليمين
-  db.doc("config/menu").set({hour:cfg.hour,open:cfg.open,count:cfg.count,items,mig:MIG,...(cfg.promo?{promo:cfg.promo}:{}),...(cfg.locks?{locks:cfg.locks}:{}),...(typeof cfg.trf==="boolean"?{trf:cfg.trf}:{})}).catch(()=>{migrating=false});
+  if(m<40){ const fi=n=>items.findIndex(x=>x.name===n); let j=fi("منتو أفغاني ٧ حبات"); if(j>=0) items.splice(j,1); j=fi("منتو أفغاني ١٥ حبة"); if(j>=0) items[j]={...items[j],name:"منتو أفغاني ١٠ حبات",price:10}; // v130: داوود منتو واحد بس
+    j=items.findIndex(x=>/ك[اأ]?س[اأ]?دي[اأ]/.test(x.name)); if(j>=0) items[j]={...items[j],cat:"fd",sub:"main"}; else items.push({name:"كساديا دجاج",price:13,cat:"fd",sub:"main",nw:true});
+    [["ساندويتش بريسكت",18,"main"],["كوكيز محشي نوتيلا",11],["كوكيز محشي شوكولاتة بلجيكية",11],["كوكيز محشي تشيز كيك ريد فيلفت",11],["ميني كوكيز كلاسيك ٤ حبات",7],["ميني كوكيز شوكولاتة ٤ حبات",7],["ميني كوكيز ريد فيلفت ٤ حبات",7],["براوني ٥ حبات",6]].forEach(([nm,p,sb])=>{ if(!items.some(x=>x.name===nm)) items.push({name:nm,price:p,cat:sb?"fd":"sweet",...(sb?{sub:sb}:{}),nw:true}); }); } // v130: قسم فادي (الحلا يطلع مع الحلويات)
+  const layout=layOk(cfg.layout)?cfg.layout:(m<40?LAY129:null); // v129: ١١ و١٢ صاروا فوق ٦ و١٧
+  db.doc("config/menu").set({hour:cfg.hour,open:cfg.open,count:cfg.count,items,mig:MIG,...(layout?{layout}:{}),...(cfg.promo?{promo:cfg.promo}:{}),...(cfg.locks?{locks:cfg.locks}:{}),...(typeof cfg.trf==="boolean"?{trf:cfg.trf}:{})}).catch(()=>{migrating=false});
 }
 function listen(){
   db=fdb; $("gate").hidden=true; if(!OPS()&&!W()){ myStation=me.station; mainTab="orders"; }
@@ -3703,7 +3740,7 @@ $("gate-form").addEventListener("submit",async e=>{
   }catch(err){ $("gate-msg").textContent=err&&err.code==="permission-denied"?"الرمز غلط":"ما قدرنا نتصل، حاول مرة ثانية"; gdots("bad"); anim($("gate-form"),[{transform:"none"},{transform:"translateX(-12px)"},{transform:"translateX(10px)"},{transform:"translateX(-6px)"},{transform:"none"}],{duration:420}); try{navigator.vibrate&&navigator.vibrate([60,40,60])}catch(x){} setTimeout(()=>{ $("gate-code").value=""; gdots() },DM(900)); }
   $("gate-btn").disabled=false;
 });
-const VER="v128";
+const VER="v130";
 function checkUpdate(){ // لو الجوال فاتح نسخة قديمة محفوظة، يحمّل الجديدة مباشرة
   fetch(location.pathname+"?t="+Date.now(),{cache:"no-store"}).then(r=>r.text()).then(t=>{
     const m=t.match(/const VER="([^"]+)"/);
