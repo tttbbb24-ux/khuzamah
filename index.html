@@ -2234,7 +2234,7 @@ const peBtn=(attrs)=>P()?`<button class="pe" ${attrs} aria-label="تعديل ا�
 
 /* ---------- الرئيسية ---------- */
 const LAY0=[5,6,17,4,7,16,3,8,15,2,9,14,1,10,13,0,11,12]; // الترتيب القديم، صف صف من اليسار (0 = خانة فاضية)
-const LAY129=[0,11,12,5,6,17,4,7,16,3,8,15,2,9,14,1,10,13]; // v129: ١١ و١٢ انتقلوا فوق ٦ و١٧
+const LAY129=[0,6,17,5,7,16,4,8,15,3,9,14,2,10,13,1,11,12]; // v132: العمود الأيسر نزل صف، و١ صار جنب ١١ (حسب رسمة بكري)
 const layOk=L=>Array.isArray(L)&&L.length>0&&L.length%3===0&&L.length<=90&&L.every(n=>Number.isInteger(n)&&n>=0&&n<=60)&&new Set(L.filter(n=>n>0)).size===L.filter(n=>n>0).length;
 const layArr=()=>layOk(cfg&&cfg.layout)?cfg.layout:LAY0; // v129: الترتيب ينحفظ في المنيو ويتغير من «ترتيب الجلسات»
 function allSeatIds(){ // null = خانة فاضية تحفظ مكانها في الشبكة
@@ -3596,7 +3596,7 @@ function refresh(){renderMain(); const ae=document.activeElement, typing=ae&&ae.
 function dead(e){ $("notice").hidden=false;$("notice").textContent="انقطع الاتصال بالبيانات. حدّث الصفحة." }
 const CFG={apiKey:"AIzaSyDL7CEqeKrh5QRFV1xWVma6AcsX4wsHKVo",authDomain:"khuzama-8a568.firebaseapp.com",projectId:"khuzama-8a568",storageBucket:"khuzama-8a568.firebasestorage.app",messagingSenderId:"153820191466",appId:"1:153820191466:web:2c1afd8b1a9bbf56481593"};
 let fdb=null, uid=null;
-const MIG=40, FEATMAX=6; let migrating=false;
+const MIG=41, FEATMAX=6; let migrating=false;
 function migrate(){ // تعديلات قائمة الأصناف، كل خطوة تنفذ مرة وحدة
   const m=cfg.mig||0; if(migrating||m>=MIG) return; migrating=true;
   let items=cfg.items.map(i=>({...i}));
@@ -3673,7 +3673,7 @@ if(m<24&&!items.some(i=>/شاهي\s*مغرب/.test(i.name))) items.push({name:"�
   if(m<40){ const fi=n=>items.findIndex(x=>x.name===n); let j=fi("منتو أفغاني ٧ حبات"); if(j>=0) items.splice(j,1); j=fi("منتو أفغاني ١٥ حبة"); if(j>=0) items[j]={...items[j],name:"منتو أفغاني ١٠ حبات",price:10}; // v130: داوود منتو واحد بس
     j=items.findIndex(x=>/ك[اأ]?س[اأ]?دي[اأ]/.test(x.name)); if(j>=0) items[j]={...items[j],cat:"fd",sub:"main"}; else items.push({name:"كساديا دجاج",price:13,cat:"fd",sub:"main",nw:true});
     [["ساندويتش بريسكت",18,"main"],["كوكيز محشي نوتيلا",11],["كوكيز محشي شوكولاتة بلجيكية",11],["كوكيز محشي تشيز كيك ريد فيلفت",11],["ميني كوكيز كلاسيك ٤ حبات",7],["ميني كوكيز شوكولاتة ٤ حبات",7],["ميني كوكيز ريد فيلفت ٤ حبات",7],["براوني ٥ حبات",6]].forEach(([nm,p,sb])=>{ if(!items.some(x=>x.name===nm)) items.push({name:nm,price:p,cat:sb?"fd":"sweet",...(sb?{sub:sb}:{}),nw:true}); }); } // v130: قسم فادي (الحلا يطلع مع الحلويات)
-  const layout=layOk(cfg.layout)?cfg.layout:(m<40?LAY129:null); // v129: ١١ و١٢ صاروا فوق ٦ و١٧
+  const layout=m<41?LAY129:(layOk(cfg.layout)?cfg.layout:null); // v129: ١١ و١٢ صاروا فوق ٦ و١٧
   db.doc("config/menu").set({hour:cfg.hour,open:cfg.open,count:cfg.count,items,mig:MIG,...(layout?{layout}:{}),...(cfg.promo?{promo:cfg.promo}:{}),...(cfg.locks?{locks:cfg.locks}:{}),...(typeof cfg.trf==="boolean"?{trf:cfg.trf}:{})}).catch(()=>{migrating=false});
 }
 function listen(){
@@ -3702,7 +3702,7 @@ function listen(){
   } else if(STL()) db.collection("log").where("day","==",TODAY).where("st","==",me.station).onSnapshot(s=>{logs=s.docs.map(d=>d.data());if(view&&view.kind==="log")refresh()},quiet);
   db.doc("config/menu").onSnapshot(d=>{
     const x=d.exists?d.data():null;
-    cfg=x&&Array.isArray(x.items)?{hour:Number(x.hour)||DEFAULTS.hour,open:Number(x.open)||DEFAULTS.open,count:Number(x.count)||DEFAULTS.count,items:x.items,mig:Number(x.mig)||0,promo:x.promo||null,locks:x.locks||null,trf:x.trf}:DEFAULTS;
+    cfg=x&&Array.isArray(x.items)?{hour:Number(x.hour)||DEFAULTS.hour,open:Number(x.open)||DEFAULTS.open,count:Number(x.count)||DEFAULTS.count,items:x.items,mig:Number(x.mig)||0,promo:x.promo||null,locks:x.locks||null,trf:x.trf,...(layOk(x.layout)?{layout:x.layout}:{})}:DEFAULTS; // v132: الترتيب كان ينشال هنا
     if(!(d.metadata&&d.metadata.fromCache)) migrate();
     refresh();
   },dead);
@@ -3740,7 +3740,7 @@ $("gate-form").addEventListener("submit",async e=>{
   }catch(err){ $("gate-msg").textContent=err&&err.code==="permission-denied"?"الرمز غلط":"ما قدرنا نتصل، حاول مرة ثانية"; gdots("bad"); anim($("gate-form"),[{transform:"none"},{transform:"translateX(-12px)"},{transform:"translateX(10px)"},{transform:"translateX(-6px)"},{transform:"none"}],{duration:420}); try{navigator.vibrate&&navigator.vibrate([60,40,60])}catch(x){} setTimeout(()=>{ $("gate-code").value=""; gdots() },DM(900)); }
   $("gate-btn").disabled=false;
 });
-const VER="v131";
+const VER="v132";
 function checkUpdate(){ // لو الجوال فاتح نسخة قديمة محفوظة، يحمّل الجديدة مباشرة
   fetch(location.pathname+"?t="+Date.now(),{cache:"no-store"}).then(r=>r.text()).then(t=>{
     const m=t.match(/const VER="([^"]+)"/);
