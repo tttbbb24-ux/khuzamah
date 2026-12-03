@@ -1677,7 +1677,7 @@ const FLAV=["فراولة","حبحب","توت أزرق"];
 const CORN={small:5,big:10}, CODERED={plain:6,flav:12}, REDBULL={plain:15,flav:20}, KINZA={plain:3,ice:5};
 const RX={fd:/كوكيز\s*محشي|ميني\s*كوكيز|ك[اأ]?س[اأ]?دي[اأ]|بريسكت|براوني/,bg:/برجر|برقر/,dw:/(^|\s)[اأآ]شك(\s|$)|منت[وو]\s*(كذاب|[اأ]فغاني)|بليل[ةه]|بيتزا/,fries:/^(?!.*كرات).*(بطاطس(?!.*مشوي)|تشي?كن\s*فرايز)/,ah:/^(?!.*فت[ةه]\s*ورق).*(بطاطس.*مشوي|حبش|ورق\s*عنب|كرات|ملفوف|بصل\s*محشي)/,corn:/ذر[ةه]/,dog:/كورن|كباب/,cr:/كود\s*ري?د/,moj:/موهيتو/,pan:/بان\s*كيك/,rb:/ريد\s*بول/,kz:/كي?نز[ةها]/,st:/ساتي/,pp:/باني\s*بوري/,ly:/سينابون|فرابي|قهو[ةه]\s*تركي|قهو[ةه]\s*حلو|فشار|بشاميل|علب[ةه]\s*حامض|علب[ةه]\s*قمر|^قمر\s*الدين/,hl:/دل[ةه]\s*قهو|بسبوس|فت[ةه]\s*ورق/,ft:/نودلز|[اأإآ]ندومي|حلا\s*طبقات|^ديو$|^ببسي$/};
 const SATAY={n:5,x:4,opts:["لحم","دجاج","قمبري","صوص لوز","سمبل حار"]}; const SATX=5, satT=n=>RX.st.test(n)?((String(n).match(/لحم|دجاج|[جق]مبري/)||[])[0]||""):""; // وجبات الساتي الثلاث، والسيخ الزايد من نفس النوع بـ٥ // ساتي علاء: ٥ أسياخ، والسيخ الزايد بـ٤
-const CATS=[["hot","المشروبات الحارة"],["cold","المشروبات الباردة"],["hookah","المعسلات"],["fries","البطاطس"],["corn","كورن دوق وذرة"],["ah","الحبش والبطاطس المشوية وورق العنب"],["dw","الأشك (داوود)"],["al","الساتي (علاء)"],["pp","باني بوري (منصور)"],["ly","قسم ليان"],["hl","قسم حلا"],["ft","قسم فتون"],["bg","البرجر (حسين)"],["fd","قسم فادي"],["nuts","المكسرات"],["sweet","الحلا"],["games","الألعاب"],["other","أخرى"]];
+const CATS=[["hot","المشروبات الحارة"],["cold","المشروبات الباردة"],["hookah","المعسلات"],["fries","البطاطس"],["corn","كورن دوق وذرة"],["ah","الحبش والبطاطس المشوية وورق العنب"],["dw","الأشك (داوود)"],["al","الساتي (علاء)"],["pp","باني بوري (منصور)"],["ly","قسم ليان"],["hl","قسم حلا"],["ft","قسم فتون"],["bg","البرجر (حسين)"],["fd","كساديا وبريسكت (فادي)"],["nuts","المكسرات"],["sweet","الحلا"],["games","الألعاب"],["other","أخرى"]];
 function catOf(name){ // تخمين القسم من الاسم، للأصناف اللي ما لها قسم محفوظ
   const n=String(name);
   if(RX.fd.test(n)) return "fd"; if(RX.bg.test(n)) return "bg"; if(RX.hl.test(n)) return "hl"; if(RX.ft.test(n)) return "ft"; if(RX.ly.test(n)) return "ly"; if(RX.pp.test(n)) return "pp"; if(RX.st.test(n)) return "al";
@@ -1738,7 +1738,7 @@ function guessSub(n,g){ n=String(n); // v120: القسم الفرعي من ال�
 const subOfG=(it,g)=>{ const L=SUBS[g]||[]; return L.some(s=>s[0]===it.sub)?it.sub:guessSub(it.name,g); };
 const subOf=it=>subOfG(it,grpOf(itemCat(it)));
 let MVIEW="p"; try{ MVIEW=localStorage.getItem("kz-mv")==="t"?"t":"p"; }catch(e){}
-const SECS=[[0,"🍟","البطاطس"],[1,"🌭","الكورن دوق والذرة"],[3,"🥔","قسم أحمد"],[4,"🥟","قسم داوود"],[5,"🍢","قسم علاء"],[6,"🥟","قسم منصور"],[7,"☕","قسم ليان"],[8,"🍯","قسم حلا"],[9,"🍜","قسم فتون"],[10,"🍔","قسم حسين"],[11,"🍪","قسم فادي"]]; // الأقسام اللي تنقفل وتنفتح
+const SECS=[[0,"🍟","البطاطس"],[1,"🌭","الكورن دوق والذرة"],[3,"🥔","قسم أحمد"],[4,"🥟","قسم داوود"],[5,"🍢","قسم علاء"],[6,"🥟","قسم منصور"],[7,"☕","قسم ليان"],[8,"🍯","قسم حلا"],[9,"🍜","قسم فتون"],[10,"🍔","قسم حسين"]]; // الأقسام اللي تنقفل وتنفتح
 const last8=()=>{ const H=3600000, t=Date.now()+3*H; let e=t-t%(24*H)+8*H; if(t<e) e-=24*H; return e-3*H; }; // آخر ٨ الصبح بتوقيت السعودية
 const LOCK_T0=Date.UTC(2026,9,23,5); // قبل أول ٨ الصبح بعد التحديث: مفتوح لو ما أحد قرر
 const secOpen=st=>{ const r=cfg.locks&&cfg.locks[st]; if(!r) return Date.now()<LOCK_T0; return !!r.open&&Number(r.at)>=last8(); };
@@ -2254,8 +2254,8 @@ function layHtml(){ const L=view.lay, sel=view.sel, outs=[]; for(let i=1;i<=cfg.
   <div class="lyb"><button class="ghost" data-act="layrow" data-w="top">+ صف فوق</button><button class="ghost" data-act="layrow" data-w="bot">+ صف تحت</button><button class="ghost" data-act="laytrim">شيل الصفوف الفاضية</button></div>
   <button class="primary wide" data-act="laysave" ${view.dirty?"":"disabled"}>احفظ الترتيب</button>
   <button class="ghost wide" data-act="layreset" style="margin-top:8px">ارجع للترتيب الأصلي</button>`; }
-const STATIONS=[["طلبات البطاطس",n=>RX.fries.test(n)],["طلبات الكورن دوق والذرة",n=>RX.dog.test(n)||RX.corn.test(n)],["طلبات الترك",()=>true],["طلبات أحمد",n=>RX.ah.test(n)],["طلبات داوود",n=>RX.dw.test(n)],["طلبات علاء",n=>RX.st.test(n)],["طلبات منصور",n=>RX.pp.test(n)],["طلبات ليان",n=>RX.ly.test(n)],["طلبات حلا",n=>RX.hl.test(n)],["طلبات فتون",n=>RX.ft.test(n)],["طلبات حسين",n=>RX.bg.test(n)],["طلبات فادي",n=>RX.fd.test(n)]];
-const stationOf=name=>{ const n=String(name||""); return RX.fd.test(n)?11:RX.bg.test(n)?10:RX.hl.test(n)?8:RX.ft.test(n)?9:RX.ly.test(n)?7:RX.pp.test(n)?6:RX.st.test(n)?5:RX.dw.test(n)?4:RX.ah.test(n)?3:STATIONS.findIndex(x=>x[1](n)); }; // قسم أحمد رقمه ٣ عشان طلبات الترك القديمة تبقى ٢
+const STATIONS=[["طلبات البطاطس",n=>RX.fries.test(n)],["طلبات الكورن دوق والذرة",n=>RX.dog.test(n)||RX.corn.test(n)||RX.fd.test(n)],["طلبات الترك",()=>true],["طلبات أحمد",n=>RX.ah.test(n)],["طلبات داوود",n=>RX.dw.test(n)],["طلبات علاء",n=>RX.st.test(n)],["طلبات منصور",n=>RX.pp.test(n)],["طلبات ليان",n=>RX.ly.test(n)],["طلبات حلا",n=>RX.hl.test(n)],["طلبات فتون",n=>RX.ft.test(n)],["طلبات حسين",n=>RX.bg.test(n)]];
+const stationOf=name=>{ const n=String(name||""); return RX.fd.test(n)?1:RX.bg.test(n)?10:RX.hl.test(n)?8:RX.ft.test(n)?9:RX.ly.test(n)?7:RX.pp.test(n)?6:RX.st.test(n)?5:RX.dw.test(n)?4:RX.ah.test(n)?3:STATIONS.findIndex(x=>x[1](n)); }; // قسم أحمد رقمه ٣ عشان طلبات الترك القديمة تبقى ٢
 let actx=null, muted=false, prevPend=null, timesSeeded=false; const alerted=new Set();
 try{muted=localStorage.getItem("kz-mute")==="1"}catch(e){}
 document.addEventListener("click",()=>{ // المتصفح ما يسمح بالصوت إلا بعد أول ضغطة
@@ -2356,10 +2356,10 @@ let me=null, legacy=false, users={}, codeOwners={}, logs=[];
 const P=()=>!!me&&me.role==="partner";
 const CA=()=>!!me&&me.role==="cashier"; // الكاشير: يشتغل مثل الشريك بس بدون الملخص والمستخدمين والسجل والأسعار
 const OPS=()=>P()||CA();
-const STL=()=>!!me&&!P()&&me.role==="station"&&[0,1,3,4,5,6,7,8,9,10,11].includes(me.station); // صاحب القسم يشوف سجل قسمه
-const ROLE=u=>u.role==="partner"?"شريك":u.role==="cashier"?"كاشير":u.role==="waiter"?"عامل":u.station===0?"قسم البطاطس":u.station===3?"قسم أحمد":u.station===4?"قسم داوود":u.station===5?"قسم علاء":u.station===6?"قسم منصور":u.station===7?"قسم ليان":u.station===8?"قسم حلا":u.station===9?"قسم فتون":u.station===10?"قسم حسين":u.station===11?"قسم فادي":"قسم الكورن دوق والذرة";
+const STL=()=>!!me&&!P()&&me.role==="station"&&[0,1,3,4,5,6,7,8,9,10].includes(me.station); // صاحب القسم يشوف سجل قسمه
+const ROLE=u=>u.role==="partner"?"شريك":u.role==="cashier"?"كاشير":u.role==="waiter"?"عامل":u.station===0?"قسم البطاطس":u.station===3?"قسم أحمد":u.station===4?"قسم داوود":u.station===5?"قسم علاء":u.station===6?"قسم منصور":u.station===7?"قسم ليان":u.station===8?"قسم حلا":u.station===9?"قسم فتون":u.station===10?"قسم حسين":"قسم الكورن دوق والذرة";
 const PRESET=[["ريان","partner"],["زهير","partner"],["بكري","partner"],["عز الدين","partner"],["سعيد","s0"],["سمعة","s0"],["فادي","s1"]];
-const roleFields=v=>v==="partner"?{role:"partner"}:v==="c"?{role:"cashier"}:v==="w"?{role:"waiter"}:{role:"station",station:v==="s1"?1:v==="s3"?3:v==="s4"?4:v==="s5"?5:v==="s6"?6:v==="s7"?7:v==="s8"?8:v==="s9"?9:v==="s10"?10:v==="s11"?11:0};
+const roleFields=v=>v==="partner"?{role:"partner"}:v==="c"?{role:"cashier"}:v==="w"?{role:"waiter"}:{role:"station",station:v==="s1"?1:v==="s3"?3:v==="s4"?4:v==="s5"?5:v==="s6"?6:v==="s7"?7:v==="s8"?8:v==="s9"?9:v==="s10"?10:0};
 const digits=x=>String(x).replace(/[٠-٩]/g,d=>"٠١٢٣٤٥٦٧٨٩".indexOf(d)).trim();
 const BY=()=>({...(window.PAYVIA&&Date.now()-window.PAYVIA.at<60000?{via:window.PAYVIA.v}:{}),by:(me&&me.id)||"",byName:(me&&me.name)||""});
 const SECF=()=>secOnly()?{sec:me.station}:{}; // الحساب اللي ياخذه صاحب القسم: الكاش يبقى معه، مو في درج الترك
@@ -2579,7 +2579,7 @@ function renderMain(){
   $("fab").hidden=!me||mainTab!=="seats";
   const stations=STATIONS;
   const buckets=stations.map(()=>[]); pend.forEach(g=>buckets[stationOf(g.o.name)].push(g));
-  $("stpick").innerHTML=[["الكل",-1],["البطاطس",0],["الكورن دوق",1],["أحمد",3],["داوود",4],["علاء",5],["منصور",6],["ليان",7],["حلا",8],["فتون",9],["حسين",10],["فادي",11],["الترك",2]].map(([t,k])=>`<button class="chip ${myStation===k?"on":""}" data-act="station" data-k="${k}">${t}${k>=0&&buckets[k].length?` <span class="num">${cnt(buckets[k])}</span>`:""}</button>`).join("");
+  $("stpick").innerHTML=[["الكل",-1],["البطاطس",0],["الكورن دوق",1],["أحمد",3],["داوود",4],["علاء",5],["منصور",6],["ليان",7],["حلا",8],["فتون",9],["حسين",10],["الترك",2]].map(([t,k])=>`<button class="chip ${myStation===k?"on":""}" data-act="station" data-k="${k}">${t}${k>=0&&buckets[k].length?` <span class="num">${cnt(buckets[k])}</span>`:""}</button>`).join("");
   $("wait").innerHTML=stations.map(([t],k)=>myStation>=0&&myStation!==k?"":`<h3 class="cat st ${buckets[k].length?"hot":""}">${t} <span class="num">${cnt(buckets[k])}</span></h3>`+
     (buckets[k].length?buckets[k].map(g=>g.bk?batchRow(g):(({o,q})=>
     `<div class="wsw" ${mine(o.name)&&ownLine(o)?`data-sw="${esc(o.id)}"`:""}><div class="swipebg">🗑 حذف</div><div class="fg"><div class="wrow ${isLate(o)?"late":""} ${waitSeeded&&!seenWait.has(o.id)?"pop":""}"><span class="who num">${esc(lab(o.seat))}</span>
@@ -2904,7 +2904,7 @@ function closeBill(id,pay,ov,vv){
     toast((take?"تقفل حساب السفري "+(s.tno||""):"تقفل حساب الجلسة "+seatNo(id))+" · "+(ov&&ov.qitta?"قطة على "+ov.qitta.n:{cash:"كاش",card:"شبكة",split:"مقسوم",comp:"ضيافة"}[pay]));
   });
 }
-const SECN={0:"البطاطس",1:"الكورن دوق",3:"قسم أحمد",4:"قسم داوود",5:"قسم علاء",6:"قسم منصور",7:"قسم ليان",8:"قسم حلا",9:"قسم فتون",10:"قسم حسين",11:"قسم فادي"};
+const SECN={0:"البطاطس",1:"الكورن دوق",3:"قسم أحمد",4:"قسم داوود",5:"قسم علاء",6:"قسم منصور",7:"قسم ليان",8:"قسم حلا",9:"قسم فتون",10:"قسم حسين"};
 function secPayHtml(id){ // v93: صاحب القسم يشوف أصنافه بس ويحاسب عليها
   const s=seats[id], take=s.type==="take", L=groupOrders(myOpen(id)), due=myDue(id), others=r2(fee(id)+itemsTotal(id)-due);
   return `<div class="phead"><span class="big num">${esc(lab(id))}</span><div class="meta"><b>حساب ${esc(SECN[me.station]||"قسمك")}</b><span>${take?"سفري":"الجلسة "+seatNo(id)} · أصنافك بس</span></div>${xBtn}</div>
@@ -2959,7 +2959,7 @@ function usersHtml(){
   <h2>مستخدم جديد</h2>
   <div class="set"><div class="row item">
     <input class="nm" id="nu-name" placeholder="الاسم" aria-label="الاسم" autocomplete="off">
-    <select id="nu-role" aria-label="الدور"><option value="partner">شريك</option><option value="c">كاشير (حساب بدون ملخص ولا إدارة)</option><option value="s0">قسم البطاطس</option><option value="s1">قسم الكورن دوق والذرة</option><option value="s3">قسم أحمد (الحبش والمشوية وورق العنب)</option><option value="s4">قسم داوود (الأشك)</option><option value="s5">قسم علاء (الساتي)</option><option value="s6">قسم منصور (باني بوري)</option><option value="s7">قسم ليان</option><option value="s8">قسم حلا (القهوة والبسبوسة والفتة)</option><option value="s9">قسم فتون (الأندومي وحلا الطبقات والغازيات)</option><option value="s10">قسم حسين (البرجر)</option><option value="s11">قسم فادي (الكوكيز المحشي والكساديا والبريسكت)</option><option value="w">عامل (يفتح جلسات ويسجل طلبات)</option></select>
+    <select id="nu-role" aria-label="الدور"><option value="partner">شريك</option><option value="c">كاشير (حساب بدون ملخص ولا إدارة)</option><option value="s0">قسم البطاطس</option><option value="s1">قسم الكورن دوق والذرة</option><option value="s3">قسم أحمد (الحبش والمشوية وورق العنب)</option><option value="s4">قسم داوود (الأشك)</option><option value="s5">قسم علاء (الساتي)</option><option value="s6">قسم منصور (باني بوري)</option><option value="s7">قسم ليان</option><option value="s8">قسم حلا (القهوة والبسبوسة والفتة)</option><option value="s9">قسم فتون (الأندومي وحلا الطبقات والغازيات)</option><option value="s10">قسم حسين (البرجر)</option><option value="w">عامل (يفتح جلسات ويسجل طلبات)</option></select>
     <input class="nm num" id="nu-code" inputmode="numeric" autocomplete="off" placeholder="الرمز (4 إلى 8 أرقام)" aria-label="الرمز">
     <button class="ghost" data-act="uadd">أضف</button></div></div>
   ${legacy?`<div class="notice">بعد التفعيل ينلغي الرمز المشترك، وكل جوال (حتى هذا) يطلب الرمز الشخصي. تأكد إنك حافظ رمزك قبل ما تضغط.</div>
@@ -3013,7 +3013,7 @@ function payHtml(id){
     <button class="ghost" id="pay-split" data-act="paid" data-pay="split" ${c.splitOk?"":"disabled"}>${splitLabel(c)}</button></div>
   ${part||!P()?"":`<button class="link ${sure==="comp"?"sure":""}" data-act="comp">${sure==="comp"?"اضغط مرة ثانية: ضيافة، يتقفل بدون حساب":"🎁 ضيافة (بدون حساب)"}</button>`}`;
 }
-const SGROUPS=[{t:"البطاطس",f:n=>RX.fries.test(n)},{t:"الكورن دوق والذرة",f:n=>RX.dog.test(n)||RX.corn.test(n)},{t:"باقي الأصناف",f:n=>!RX.ah.test(n)&&!RX.dw.test(n)&&!RX.st.test(n)&&!RX.pp.test(n)&&!RX.ly.test(n)&&!RX.hl.test(n)&&!RX.ft.test(n)&&!RX.bg.test(n)&&!RX.fd.test(n)},{t:"قسم أحمد",f:n=>RX.ah.test(n)},{t:"قسم داوود",f:n=>RX.dw.test(n)},{t:"قسم علاء",f:n=>RX.st.test(n)},{t:"قسم منصور",f:n=>RX.pp.test(n)},{t:"قسم ليان",f:n=>RX.ly.test(n)},{t:"قسم حلا",f:n=>RX.hl.test(n)},{t:"قسم فتون",f:n=>RX.ft.test(n)},{t:"قسم حسين",f:n=>RX.bg.test(n)},{t:"قسم فادي",f:n=>RX.fd.test(n)}];
+const SGROUPS=[{t:"البطاطس",f:n=>RX.fries.test(n)},{t:"الكورن دوق والذرة",f:n=>RX.dog.test(n)||RX.corn.test(n)||RX.fd.test(n)},{t:"باقي الأصناف",f:n=>!RX.ah.test(n)&&!RX.dw.test(n)&&!RX.st.test(n)&&!RX.pp.test(n)&&!RX.ly.test(n)&&!RX.hl.test(n)&&!RX.ft.test(n)&&!RX.bg.test(n)&&!RX.fd.test(n)},{t:"قسم أحمد",f:n=>RX.ah.test(n)},{t:"قسم داوود",f:n=>RX.dw.test(n)},{t:"قسم علاء",f:n=>RX.st.test(n)},{t:"قسم منصور",f:n=>RX.pp.test(n)},{t:"قسم ليان",f:n=>RX.ly.test(n)},{t:"قسم حلا",f:n=>RX.hl.test(n)},{t:"قسم فتون",f:n=>RX.ft.test(n)},{t:"قسم حسين",f:n=>RX.bg.test(n)}];
 function saleDetail(x){ const r=(a,b,c)=>`<div class="r ${c||""}"><span>${a}</span><span class="num">${b}</span></div>`, its=x.items||[];
   return `<div class="bill" style="flex:1 1 100%;margin-top:6px">
   ${r("حاسب",esc(x.byName||"بدون اسم")+" · "+tclock(x.closedAt))}${x.startedAt?r(x.type==="take"?"انفتح":"دخل",tclock(x.startedAt)+(x.minutes?" · جلس "+clock(Number(x.minutes)||0):"")):""}
@@ -3029,7 +3029,7 @@ const T127=Date.UTC(2026,10,28,19,0); // قبل رفع v127 كانت البيت�
 const sgi=(n,at)=>Number(at)>0&&Number(at)<T130&&/ك[اأ]?س[اأ]?دي[اأ]/.test(n)?2:Number(at)>0&&Number(at)<T114&&/نودلز/.test(n)?7:Number(at)>0&&Number(at)<T127&&/بيتزا/.test(n)?2:Number(at)>0&&Number(at)<T126&&/سينابون/.test(n)?SGROUPS.findIndex(x=>x.f("قهوة اليوم")):SGROUPS.findIndex(x=>x.f(n));
 function summarize(S){ // يحسب أرقام يوم من قائمة حساباته
   const z=()=>({cash:0,card:0,none:0}), g=SGROUPS.map(()=>({})), gp=SGROUPS.map(z), pay=z(), fp=z();
-  let VIA={rj:0,bq:0}; let tot=0, discSum=0, compN=0, compV=0, compU=0; const freeN=S.filter(x=>x.type==="free").length, sc=[0,1,2,3,4,5,6,7,8,9,10,11].map(z);
+  let VIA={rj:0,bq:0}; let tot=0, discSum=0, compN=0, compV=0, compU=0; const freeN=S.filter(x=>x.type==="free").length, sc=[0,1,2,3,4,5,6,7,8,9,10].map(z);
   S.forEach(s=>{
     const its=s.items||[], fee0=Number(s.fee||0), itemsSum=its.reduce((a,o)=>a+Number(o.price||0)*qty(o),0), gross=s.gross!=null?Number(s.gross):fee0+itemsSum;
     if(s.pay==="comp"){compN++;compV+=gross;return}
@@ -3051,7 +3051,7 @@ function summarize(S){ // يحسب أرقام يوم من قائمة حسابا�
   const raw=i=>{const p={...gp[i]}; if(i===2){p.cash+=fp.cash;p.card+=fp.card;p.none+=fp.none} return p};
   // نقرّب نصيب كل قسم لأقرب ريال، والمجموع يبقى نفسه
   const rnd=(vals,target)=>{ const fl=vals.map(Math.floor); let left=Math.round(target)-fl.reduce((a,b)=>a+b,0); vals.map((v,i)=>[v-fl[i],i]).sort((a,b)=>b[0]-a[0]).forEach(([,i])=>{ if(left>0){fl[i]++;left--} }); return fl; };
-  const P=[0,1,2,3,4,5,6,7,8,9,10,11].map(raw), sum=p=>p.cash+p.card+p.none, shares=rnd(P.map(sum),P.reduce((a,p)=>a+sum(p),0));
+  const P=[0,1,2,3,4,5,6,7,8,9,10].map(raw), sum=p=>p.cash+p.card+p.none, shares=rnd(P.map(sum),P.reduce((a,p)=>a+sum(p),0));
   const parts=P.map((p,i)=>{ const c=Math.round(p.cash), n=Math.round(p.none); return {cash:c,none:n,card:shares[i]-c-n}; });
   Object.values(g).forEach(G=>Object.values(G).forEach(x=>x.sum=Math.round(x.sum)));
   const feesR=Math.round(fp.cash+fp.card+fp.none);
@@ -3059,7 +3059,7 @@ function summarize(S){ // يحسب أرقام يوم من قائمة حسابا�
   return {VIA,g,pay,fp,tot,discSum,compN,compV,compU,freeN,fees:feesR,part:i=>parts[i],shares,held,heldSum,owe};
 }
 function settleHtml(R){ // تسوية آخر الليل: كل قسم كم باع، كم معه كاش، وكم له من الترك
-  const L=[0,1,3,4,5,6,7,8,9,10,11].filter(i=>R.shares[i]>0.004||R.held[i]>0.004); if(!L.length) return "";
+  const L=[0,1,3,4,5,6,7,8,9,10].filter(i=>R.shares[i]>0.004||R.held[i]>0.004); if(!L.length) return "";
   return `<div class="bill" style="margin-top:8px"><div class="r tot"><span>🤝 تسوية الأقسام</span><span></span></div>${L.map(i=>`<div class="r"><span>${SECN[i]}<br><span class="q" style="font-size:12.5px">باع ${r2(R.shares[i])} · معه كاش ${r2(R.held[i])}</span></span><span class="num" style="color:${R.owe[i]>=0?"var(--green)":"var(--red)"}">${R.owe[i]>=0?"له "+money(R.owe[i]):"عليه "+money(-R.owe[i])}</span></div>`).join("")}<div class="r sub"><span>«له» يعطيه الترك · «عليه» يرجّعه للترك</span><span></span></div></div>`; }
 function closeCalc(R){ const c=view.closing||{}, fl=num(view.float!=null?view.float:c.float), cnt=view.count!=null?view.count:(c.counted!=null?c.counted:""), has=String(cnt)!=="", exp=r2(fl+R.pay.cash-(R.heldSum||0));
   return {fl,cnt,has,exp,diff:has?r2(num(cnt)-exp):0}; }
@@ -3088,7 +3088,7 @@ function summaryHtml(){
   const week=view.week?`<h2>آخر 7 أيام</h2><div class="bill">${[0,-1,-2,-3,-4,-5,-6].map(n=>{const d=dayShift(TODAY,n);return `<button class="r" style="width:100%" data-act="sday" data-d="${d}"><span>${n===0?"اليوم":esc(dayLabel(d))}</span><span class="num">${money(view.week[d]||0)}</span></button>`}).join("")}
     ${row("مجموع الأسبوع",money(Object.values(view.week).reduce((a,b)=>a+b,0)),"tot")}</div>`:"";
   if(!live&&!view.sales) return `<div class="phead"><div class="meta"><b>ملخص ${esc(dayLabel(day))}</b><span>جاري التحميل…</span></div>${xBtn}</div><div class="stiles"><div class="stile big sk" style="height:120px"></div><div class="stile sk" style="height:80px"></div><div class="stile sk" style="height:80px"></div><div class="stile sk" style="height:80px;grid-column:span 2"></div></div>`;
-  const secs=[["🍟 البطاطس","#f59e0b"],["🌽 الكورن دوق والذرة","#ef8a3c"],["🧉 الترك (الجلسات والمشروبات)","var(--accent)"],["🥔 قسم أحمد","#b45309"],["🥟 قسم داوود","#0d9488"],["🍢 قسم علاء","#be123c"],["🥟 قسم منصور","#6d28d9"],["☕ قسم ليان","#0369a1"],["🍯 قسم حلا","#a16207"],["🍜 قسم فتون","#c2410c"],["🍔 قسم حسين","#b91c1c"],["🍪 قسم فادي","#a16207"]];
+  const secs=[["🍟 البطاطس","#f59e0b"],["🌽 الكورن دوق والذرة","#ef8a3c"],["🧉 الترك (الجلسات والمشروبات)","var(--accent)"],["🥔 قسم أحمد","#b45309"],["🥟 قسم داوود","#0d9488"],["🍢 قسم علاء","#be123c"],["🥟 قسم منصور","#6d28d9"],["☕ قسم ليان","#0369a1"],["🍯 قسم حلا","#a16207"],["🍜 قسم فتون","#c2410c"],["🍔 قسم حسين","#b91c1c"]];
   const secDet=i=>{ const rows=Object.entries(R.g[i]).sort((a,b)=>b[1].q-a[1].q), p=R.part(i);
     return (i===2&&R.fees>0.004?`<span class="r2"><span>الجلسات</span><span class="num">${money(R.fees)}</span></span>`:"")+rows.map(([n,x])=>`<span class="r2"><span>${esc(n)} <small style="display:inline">× ${x.q}</small></span><span class="num">${money(x.sum)}</span></span>`).join("")+`<span class="r2"><span>كاش · شبكة</span><span class="num">${r2(p.cash)} · ${r2(p.card)}</span></span>`; };
   const pill=diffPill(K);
@@ -3099,7 +3099,7 @@ function summaryHtml(){
     <div class="stile"><small>💵 كاش</small><b class="num" style="color:var(--green)">${money(R.pay.cash)}</b></div>
     <div class="stile"><small>💳 شبكة</small><b class="num" style="color:var(--blue)">${money(R.pay.card)}</b></div>${R.VIA&&(R.VIA.rj||R.VIA.bq)?`<div class="stile"><small>الراجحي</small><b class="num" style="color:#7c86ff">${money(R.VIA.rj)}</b></div><div class="stile"><small>برق</small><b class="num">${money(R.VIA.bq)}</b></div>`:""}
     ${R.pay.none>0.004?`<div class="stile" style="grid-column:span 2"><small>غير محدد</small><b class="num">${money(R.pay.none)}</b></div>`:""}
-    ${[0,1,3,4,5,6,7,8,9,10,11,2].map(i=>`<button class="stile sec" style="--c:${secs[i][1]};" data-act="ssec" data-i="${i}"><small>${secs[i][0]}</small><b class="num">${money(R.shares[i])}</b>${view.sec===i?secDet(i):`<small style="font-size:11.5px">اضغط للتفاصيل</small>`}</button>`).join("")}
+    ${[0,1,3,4,5,6,7,8,9,10,2].map(i=>`<button class="stile sec" style="--c:${secs[i][1]};" data-act="ssec" data-i="${i}"><small>${secs[i][0]}</small><b class="num">${money(R.shares[i])}</b>${view.sec===i?secDet(i):`<small style="font-size:11.5px">اضغط للتفاصيل</small>`}</button>`).join("")}
   </div>
   ${R.discSum>0.004||R.freeN||R.compN||R.compU?`<div class="bill">${R.discSum>0.004?row("خصومات انعطت (مخصومة من الأرقام)",money(R.discSum),"sub"):""}${R.freeN?row(`جلسات مجانية: ${R.freeN}`,"","sub"):""}${R.compN||R.compU?row(`ضيافة: ${[R.compN?R.compN+" حساب كامل":"",R.compU?R.compU+" حبة":""].filter(Boolean).join(" و")}، قيمتها`,money(R.compV),"sub"):""}</div>`:""}
   <div class="drawer"><div class="row"><b style="flex:1;font-size:16px">💵 الدرج</b><span id="cl-diff">${pill}</span></div>
@@ -3123,7 +3123,7 @@ function summaryHtml(){
   ${week}`;
 }
 const LK=[["add","➕ إضافة"],["del","🗑 حذف"],["srv","✓ نزل"],["unsrv","↩︎ ما نزل"],["pay","💳 حساب"],["undo","⟲ تراجع"],["edit","✎ تعديل"]], LKN=Object.fromEntries(LK);
-const LSEC=[[2,"🪑 الجلسات"],[0,"🍟 البطاطس"],[1,"🌭 الكورن دوق"],[3,"🥔 أحمد"],[4,"🥟 داوود"],[5,"🍢 علاء"],[6,"🥟 منصور"],[7,"☕ ليان"],[8,"🍯 حلا"],[9,"🍜 فتون"],[10,"🍔 حسين"],[11,"🍪 فادي"]];
+const LSEC=[[2,"🪑 الجلسات"],[0,"🍟 البطاطس"],[1,"🌭 الكورن دوق"],[3,"🥔 أحمد"],[4,"🥟 داوود"],[5,"🍢 علاء"],[6,"🥟 منصور"],[7,"☕ ليان"],[8,"🍯 حلا"],[9,"🍜 فتون"],[10,"🍔 حسين"]];
 function logKind(t){ t=String(t||""); // الحركات القديمة ما فيها نوع: نعرفه من الكلام
   if(/^تراجع|بعد ما انقفلت|^رجّع .*(متوفر|للأصلي)/.test(t)) return /متوفر|للأصلي/.test(t)?"edit":"undo";
   if(/^رجّع ما نزل/.test(t)) return "unsrv"; if(/^نزّل/.test(t)) return "srv";
@@ -3170,7 +3170,7 @@ function monthHtml(){
   <div class="strip"><div><b class="num">${money(R.tot)}</b><span>دخل الشهر</span></div><div><b class="num">${dl.length}</b><span>يوم شغل</span></div><div><b class="num">${dl.length?money(R.tot/dl.length):"—"}</b><span>متوسط اليوم</span></div></div>
   ${S.length?`<h2>كل الدخل</h2><div class="bill">${row("المجموع",money(R.tot),"tot")}${row("كاش",money(R.pay.cash),"sub")}${row("شبكة",money(R.pay.card),"sub")}
     ${R.discSum>0.004?row("خصومات انعطت",money(R.discSum),"sub"):""}${R.compV>0.004?row("ضيافة قيمتها",money(R.compV),"sub"):""}${best?row("أعلى يوم: "+esc(dayLabel(best)),money(days[best]),"sub"):""}</div>
-  <h2>نصيب كل قسم</h2><div class="bill">${row("البطاطس",money(R.shares[0]))}${row("الكورن دوق والذرة",money(R.shares[1]))}${row("الترك (منها الجلسات "+r2(R.fees)+")",money(R.shares[2]))}${row("قسم أحمد",money(R.shares[3]))}${row("قسم داوود",money(R.shares[4]))}${row("قسم علاء",money(R.shares[5]))}${row("قسم منصور",money(R.shares[6]))}${row("قسم ليان",money(R.shares[7]))}${row("قسم حلا",money(R.shares[8]))}${row("قسم فتون",money(R.shares[9]))}${row("قسم حسين",money(R.shares[10]))}${row("قسم فادي",money(R.shares[11]))}</div>
+  <h2>نصيب كل قسم</h2><div class="bill">${row("البطاطس",money(R.shares[0]))}${row("الكورن دوق والذرة",money(R.shares[1]))}${row("الترك (منها الجلسات "+r2(R.fees)+")",money(R.shares[2]))}${row("قسم أحمد",money(R.shares[3]))}${row("قسم داوود",money(R.shares[4]))}${row("قسم علاء",money(R.shares[5]))}${row("قسم منصور",money(R.shares[6]))}${row("قسم ليان",money(R.shares[7]))}${row("قسم حلا",money(R.shares[8]))}${row("قسم فتون",money(R.shares[9]))}${row("قسم حسين",money(R.shares[10]))}</div>
   <h2>أكثر 10 أصناف دخلاً</h2><div class="bill">${top.map(([n,x])=>row(`${esc(n)} <span class="q num">× ${x.q}</span>`,money(x.sum))).join("")}</div>
   <h2>الأيام</h2><p class="empty">اضغط اليوم عشان تفتح ملخصه.</p><div class="bill">${dl.map(d=>`<button class="r" style="width:100%" data-act="sday" data-d="${d}"><span>${esc(dayLabel(d))}</span><span class="num">${money(days[d])}</span></button>`).join("")}</div>`
   :`<p class="empty">ما في حسابات في هذا الشهر.</p>`}`;
@@ -3740,7 +3740,7 @@ $("gate-form").addEventListener("submit",async e=>{
   }catch(err){ $("gate-msg").textContent=err&&err.code==="permission-denied"?"الرمز غلط":"ما قدرنا نتصل، حاول مرة ثانية"; gdots("bad"); anim($("gate-form"),[{transform:"none"},{transform:"translateX(-12px)"},{transform:"translateX(10px)"},{transform:"translateX(-6px)"},{transform:"none"}],{duration:420}); try{navigator.vibrate&&navigator.vibrate([60,40,60])}catch(x){} setTimeout(()=>{ $("gate-code").value=""; gdots() },DM(900)); }
   $("gate-btn").disabled=false;
 });
-const VER="v130";
+const VER="v131";
 function checkUpdate(){ // لو الجوال فاتح نسخة قديمة محفوظة، يحمّل الجديدة مباشرة
   fetch(location.pathname+"?t="+Date.now(),{cache:"no-store"}).then(r=>r.text()).then(t=>{
     const m=t.match(/const VER="([^"]+)"/);
