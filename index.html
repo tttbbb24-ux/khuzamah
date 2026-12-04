@@ -93,6 +93,7 @@ button:disabled{opacity:.5;cursor:default}
 
 .logo{width:46px;height:46px;border-radius:12px;flex:none}
 .tiles{display:grid;grid-template-columns:repeat(3,1fr);gap:8px}
+.itf{position:sticky;top:0;z-index:2;background:var(--bg);padding:6px 0 8px}.itf input{width:100%;box-sizing:border-box;font:inherit;font-size:16px;padding:12px 14px;border-radius:14px;border:1px solid var(--line);background:var(--s2,var(--card));color:var(--ink)}.itfs{display:flex;gap:6px;overflow-x:auto;padding-top:8px;scrollbar-width:none}.itfs .chip{flex:none}
 .lyg{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;direction:ltr;margin-top:10px}
 .lyc{all:unset;box-sizing:border-box;cursor:pointer;min-height:64px;border-radius:14px;background:var(--card);border:1.5px solid var(--line);display:flex;align-items:center;justify-content:center;color:var(--ink)}
 .lyc b{font-size:26px}.lyc.e{border-style:dashed;background:transparent}.lyc.e small{color:var(--muted)}
@@ -1675,7 +1676,7 @@ const QD=["قطعة حامض حلو","قطعة حامض حار","قطعة حام
 const EXTRAS=["كتشب","شطة","كوكتيل","حمر","ثوم","كمون","ملح","فلفل أسود","جبنة"];
 const FLAV=["فراولة","حبحب","توت أزرق"];
 const CORN={small:5,big:10}, CODERED={plain:6,flav:12}, REDBULL={plain:15,flav:20}, KINZA={plain:3,ice:5};
-const RX={lm:/طبق\s*هندي|معجنات|شباتي/,fd:/كوكيز\s*محشي|ميني\s*كوكيز|ك[اأ]?س[اأ]?دي[اأ]|بريسكت|براوني/,bg:/برجر|برقر/,dw:/(^|\s)[اأآ]شك(\s|$)|منت[وو]\s*(كذاب|[اأ]فغاني)|بليل[ةه]|بيتزا/,fries:/^(?!.*كرات).*(بطاطس(?!.*مشوي)|تشي?كن\s*فرايز)/,ah:/^(?!.*فت[ةه]\s*ورق).*(بطاطس.*مشوي|حبش|ورق\s*عنب|كرات|ملفوف|بصل\s*محشي)/,corn:/ذر[ةه]/,dog:/كورن|كباب/,cr:/كود\s*ري?د/,moj:/موهيتو/,pan:/بان\s*كيك/,rb:/ريد\s*بول/,kz:/كي?نز[ةها]/,st:/ساتي/,pp:/باني\s*بوري/,ly:/سينابون|فرابي|قهو[ةه]\s*تركي|قهو[ةه]\s*حلو|فشار|بشاميل|علب[ةه]\s*حامض|علب[ةه]\s*قمر|^قمر\s*الدين/,hl:/دل[ةه]\s*قهو|بسبوس|فت[ةه]\s*ورق/,ft:/نودلز|[اأإآ]ندومي|حلا\s*طبقات|^ديو$|^ببسي$/};
+const RX={lm:/طبق\s*هندي|معجنات|شباتي/,fd:/^(?!.*بيتزا).*(?:كوكيز\s*محشي|ميني\s*كوكيز|ك[اأ]?س[اأ]?دي[اأ]|بريسكت|براوني)/,bg:/برجر|برقر/,dw:/(^|\s)[اأآ]شك(\s|$)|منت[وو]\s*(كذاب|[اأ]فغاني)|بيتزا/,fries:/^(?!.*كرات).*(بطاطس(?!.*مشوي)|تشي?كن\s*فرايز)/,ah:/^(?!.*فت[ةه]\s*ورق).*(بطاطس.*مشوي|حبش|ورق\s*عنب|كرات|ملفوف|بصل\s*محشي)/,corn:/ذر[ةه]/,dog:/كورن|كباب/,cr:/كود\s*ري?د/,moj:/موهيتو/,pan:/بان\s*كيك/,rb:/ريد\s*بول/,kz:/كي?نز[ةها]/,st:/ساتي/,pp:/باني\s*بوري/,ly:/سينابون|فرابي|قهو[ةه]\s*تركي|قهو[ةه]\s*حلو|فشار|بشاميل|علب[ةه]\s*حامض|علب[ةه]\s*قمر|^قمر\s*الدين/,hl:/دل[ةه]\s*قهو|كوب\s*قهو[ةه]\s*عربي|بسبوس|فت[ةه]\s*ورق|بليل[ةه]/,ft:/نودلز|[اأإآ]ندومي|حلا\s*طبقات|^ديو$|^ببسي$/};
 const SATAY={n:5,x:4,opts:["لحم","دجاج","قمبري","صوص لوز","سمبل حار"]}; const SATX=5, satT=n=>RX.st.test(n)?((String(n).match(/لحم|دجاج|[جق]مبري/)||[])[0]||""):""; // وجبات الساتي الثلاث، والسيخ الزايد من نفس النوع بـ٥ // ساتي علاء: ٥ أسياخ، والسيخ الزايد بـ٤
 const CATS=[["hot","المشروبات الحارة"],["cold","المشروبات الباردة"],["hookah","المعسلات"],["fries","البطاطس"],["corn","كورن دوق وذرة"],["ah","الحبش والبطاطس المشوية وورق العنب"],["dw","الأشك (داوود)"],["al","الساتي (علاء)"],["pp","باني بوري (منصور)"],["ly","قسم ليان"],["hl","قسم حلا"],["ft","قسم فتون"],["bg","البرجر (حسين)"],["fd","كساديا وبريسكت (فادي)"],["ind","الركن الهندي (لمار)"],["nuts","المكسرات"],["sweet","الحلا"],["games","الألعاب"],["other","أخرى"]];
 function catOf(name){ // تخمين القسم من الاسم، للأصناف اللي ما لها قسم محفوظ
@@ -1709,7 +1710,7 @@ function icon(name){ const n=String(name); if(RX.st.test(n)) return "🍢"; if(R
   return "🍽️"; }
 const NPS=new Set("ashak balila baloot basbousa bechamel cheeseballs cheesemango cheesestraw cinnabon codered coffee cookies corn corncheetos corndog dallah dallahc dew fatteh frappe fries habash hookah hotchoc ice icedcoffee indshrimp jakaro karkade kcola kebabc kebabl kinza layers lemontea malfouf matcha mojito mtea noodles nuts onion pancake panipuri peachtea pepsi popcorn qamar qbox redbull satay sofa spuds sweetcof tea turkhaz turkish waraq water".split(" "));
 function photo(name){ const p=photo1(name); return p&&!/^n_/.test(p)&&NPS.has(p)?"n_"+p:p; } // v120: صور تطبيقنا نفس صور المنيو الجديدة
-function photo1(name){ const n=String(name); if(RX.lm.test(n)) return /كبير/.test(n)&&/هندي/.test(n)?"n_indbig":/هندي/.test(n)?"n_indsmall":/معجنات/.test(n)?"n_pastry":"n_chapati"; if(RX.fd.test(n)) return /نوتيلا/.test(n)?"n_cknutella":/محشي.*بلجيك/.test(n)?"n_ckbelg":/محشي.*ريد/.test(n)?"n_ckrv":/ميني.*كلاسيك/.test(n)?"n_mcclassic":/ميني.*شوكو/.test(n)?"n_mcchoc":/ميني.*ريد/.test(n)?"n_mcrv":/براوني/.test(n)?"n_brownie":/بريسكت/.test(n)?"n_brisket":"n_quesadilla"; if(/بسبوس/.test(n)) return "n_basbousa2"; if(/دل[ةه]\s*قهو/.test(n)) return "n_dallahc"; if(/بسبوس/.test(n)) return "n_basbousa"; if(/فت[ةه]\s*ورق/.test(n)) return "n_fatteh"; if(/حلا\s*طبقات/.test(n)) return "n_layers"; if(/وجب[ةه]\s*نودلز/.test(n)) return "n_ndmeal"; if(/برجر|برقر/.test(n)) return /دجاج/.test(n)?"n_burgerchk":"n_burgerbeef"; if(/بيتزا/.test(n)) return /بيبر/.test(n)?"n_pizzapep":"n_pizzamarg"; if(/[اأإآ]ندومي.*(سادة|خضار)/.test(n)) return "n_indveg"; if(/[اأإآ]ندومي.*ربيان/.test(n)) return "n_indshrimp"; if(/^ديو$/.test(n)) return "n_dew"; if(/^ببسي$/.test(n)) return "n_pepsi"; if(/[اأإآ]ندومي/.test(n)) return "n_noodles"; if(/نودلز.*خضار/.test(n)) return "n_ndveg"; if(/كباب.*دجاج/.test(n)) return "n_kebabc"; if(/كباب/.test(n)) return "n_kebabl"; if(/بشاميل/.test(n)) return "n_bechamel"; if(/فرابي/.test(n)) return "n_frappe"; if(/قهو[ةه]\s*تركي.*بندق/.test(n)) return "n_turkhaz"; if(/قهو[ةه]\s*تركي/.test(n)) return "n_turkish"; if(/قهو[ةه]\s*حلو/.test(n)) return "n_sweetcof"; if(/نودلز/.test(n)) return "n_noodles"; if(/فشار/.test(n)) return "n_popcorn"; if(/ملفوف/.test(n)) return "n_malfouf"; if(/بصل\s*محشي/.test(n)) return "n_onion"; if(RX.pp.test(n)) return "n_panipuri"; if(/كرات/.test(n)) return "n_cheeseballs"; if(/سينابو?ن/.test(n)) return "n_cinnabon"; if(RX.st.test(n)) return "n_satay"; if(/هوت\s*شوك|كوكومون|cocoamon/i.test(n)) return "n_hotchoc"; if(/[آا]يس\s*تي.*ليمون/.test(n)) return "n_lemontea"; if(/[آا]يس\s*تي/.test(n)) return "peachtea"; if(/بليل/.test(n)) return "n_balila"; if(RX.dw.test(n)) return "ashak"; // صورة الصنف من مجلد img
+function photo1(name){ const n=String(name); if(/كوب\s*قهو[ةه]\s*عربي/.test(n)) return "n_arcup"; if(RX.lm.test(n)) return /كبير/.test(n)&&/هندي/.test(n)?"n_indbig":/هندي/.test(n)?"n_indsmall":/معجنات/.test(n)?"n_pastry":"n_chapati"; if(RX.fd.test(n)) return /نوتيلا/.test(n)?"n_cknutella":/محشي.*بلجيك/.test(n)?"n_ckbelg":/محشي.*ريد/.test(n)?"n_ckrv":/ميني.*كلاسيك/.test(n)?"n_mcclassic":/ميني.*شوكو/.test(n)?"n_mcchoc":/ميني.*ريد/.test(n)?"n_mcrv":/براوني/.test(n)?"n_brownie":/بريسكت/.test(n)?"n_brisket":"n_quesadilla"; if(/بسبوس/.test(n)) return "n_basbousa2"; if(/دل[ةه]\s*قهو/.test(n)) return "n_dallahc"; if(/بسبوس/.test(n)) return "n_basbousa"; if(/فت[ةه]\s*ورق/.test(n)) return "n_fatteh"; if(/حلا\s*طبقات/.test(n)) return "n_layers"; if(/وجب[ةه]\s*نودلز/.test(n)) return "n_ndmeal"; if(/برجر|برقر/.test(n)) return /دجاج/.test(n)?"n_burgerchk":"n_burgerbeef"; if(/بيتزا/.test(n)) return /بيبر/.test(n)?"n_pizzapep":/بريسكت/.test(n)?"n_pizzabrisket":"n_pizzamarg"; if(/[اأإآ]ندومي.*(سادة|خضار)/.test(n)) return "n_indveg"; if(/[اأإآ]ندومي.*ربيان/.test(n)) return "n_indshrimp"; if(/^ديو$/.test(n)) return "n_dew"; if(/^ببسي$/.test(n)) return "n_pepsi"; if(/[اأإآ]ندومي/.test(n)) return "n_noodles"; if(/نودلز.*خضار/.test(n)) return "n_ndveg"; if(/كباب.*دجاج/.test(n)) return "n_kebabc"; if(/كباب/.test(n)) return "n_kebabl"; if(/بشاميل/.test(n)) return "n_bechamel"; if(/فرابي/.test(n)) return "n_frappe"; if(/قهو[ةه]\s*تركي.*بندق/.test(n)) return "n_turkhaz"; if(/قهو[ةه]\s*تركي/.test(n)) return "n_turkish"; if(/قهو[ةه]\s*حلو/.test(n)) return "n_sweetcof"; if(/نودلز/.test(n)) return "n_noodles"; if(/فشار/.test(n)) return "n_popcorn"; if(/ملفوف/.test(n)) return "n_malfouf"; if(/بصل\s*محشي/.test(n)) return "n_onion"; if(RX.pp.test(n)) return "n_panipuri"; if(/كرات/.test(n)) return "n_cheeseballs"; if(/سينابو?ن/.test(n)) return "n_cinnabon"; if(RX.st.test(n)) return "n_satay"; if(/هوت\s*شوك|كوكومون|cocoamon/i.test(n)) return "n_hotchoc"; if(/[آا]يس\s*تي.*ليمون/.test(n)) return "n_lemontea"; if(/[آا]يس\s*تي/.test(n)) return "peachtea"; if(/بليل/.test(n)) return "n_balila"; if(RX.dw.test(n)) return "ashak"; // صورة الصنف من مجلد img
   if(/^(?!علب).*قمر\s*الدين/.test(n)) return "qamar"; if(/علب[ةه]\s*قمر/.test(n)) return "qbox"; if(/^علب[ةه]\s*حامض/.test(n)) return "qbox";
   if(RX.ah.test(n)) return /حبش/.test(n)?AHIMG.habash:/عنب/.test(n)?AHIMG.waraq:AHIMG.spuds;
   if(/جلس[ةه]\s*زياد/.test(n)) return "sofa"; if(/كاس[ةه]\s*ثلج|^ثلج/.test(n)) return "ice";
@@ -1763,7 +1764,7 @@ function menuHtml(){ // v120: الأقسام على الجنب، والأصنا�
   const pick=srt&&view.subPick!=null&&cfg.items[view.subPick]?`<div class="subpick"><b>انقل «${esc(cfg.items[view.subPick].name)}» إلى:</b><div>${(SUBS[G[0]]||[]).map(([k,t])=>`<button class="${subOf(cfg.items[view.subPick])===k?"on":""}" data-act="isubset" data-k="${k}">${t}</button>`).join("")}</div><button class="ghost" data-act="isubx">إلغاء</button></div>`:"";
   return `<div class="mwrap">${rail}<div class="mcol">${sbar}${mv}${pick}<div class="mgrid ${srt?"sorting":""} ${tx?"txt":""}">${subs.map(([sk,st,list])=>`<h4 class="msub">${st}</h4>`+list.map(([it,i],k)=>{ const lk=itemLocked(it), off=!!it.off||lk, sp=specFor(it.name), ph=photo(it.name);
     if(srt) return `<div class="mt srt">${ph?`<img src="${ph}.webp" alt="" decoding="async">`:`<span class="ph0" style="display:grid;place-items:center;font-size:40px">${icon(it.name)}</span>`}<span class="tx"><b>${esc(it.name)}</b></span><span class="flg"><button class="${it.top?"on":""}" data-act="iflag" data-f="top" data-i="${i}" aria-label="الأكثر طلبًا">🔥</button><button class="${it.feat?"on":""}" data-act="iflag" data-f="feat" data-i="${i}" aria-label="مميز">⭐</button><button class="${it.nw?"on":""}" data-act="iflag" data-f="nw" data-i="${i}" aria-label="جديد">✨</button><button data-act="isub" data-i="${i}" aria-label="انقل لعنوان ثاني">⇄</button></span><span class="mvb"><button data-act="imove" data-i="${i}" data-d="-1" ${k===0?"disabled":""} aria-label="قدّم">→</button><b class="num">${k+1}</b><button data-act="imove" data-i="${i}" data-d="1" ${k===list.length-1?"disabled":""} aria-label="أخّر">←</button></span></div>`;
-    return `<button class="mt ${off?"off":""}" data-act="${lk?"lockhint":off?"offhint":"add"}" data-i="${i}" ${OPS()&&!lk?`data-lp="${i}"`:""}>${tx?"":ph?`<img src="${ph}.webp" alt="" decoding="async">`:`<span class="ph0" style="display:grid;place-items:center;font-size:30px">${icon(it.name)}</span>`}${sp&&!off?(tx?`<i class="odot"></i>`:`<span class="opt">خيارات</span>`):""}${off?`<span class="offtag">${lk?"القسم مقفل":"غير متوفر"}</span>`:""}<span class="tx"><b>${esc(it.name)}</b><span class="pr">${lk?"القسم مقفل":off?"غير متوفر":menuPrice(it)}</span></span></button>`}).join("")).join("")}</div></div></div>`;
+    return `<button class="mt ${off?"off":""}" data-act="${lk?"lockhint":off?"offhint":"add"}" data-i="${i}" ${canOff(it.name)&&!lk?`data-lp="${i}"`:""}>${tx?"":ph?`<img src="${ph}.webp" alt="" decoding="async">`:`<span class="ph0" style="display:grid;place-items:center;font-size:30px">${icon(it.name)}</span>`}${sp&&!off?(tx?`<i class="odot"></i>`:`<span class="opt">خيارات</span>`):""}${off?`<span class="offtag">${lk?"القسم مقفل":"غير متوفر"}</span>`:""}<span class="tx"><b>${esc(it.name)}</b><span class="pr">${lk?"القسم مقفل":off?"غير متوفر":menuPrice(it)}</span></span></button>`}).join("")).join("")}</div></div></div>`;
 }
 const fillH=(rows,reserve,min=96)=>`max(${min}px, calc((100dvh - ${reserve+140}px) / ${Math.max(1,rows)}))`; // البلاطات تملى الشاشة
 const itemCat=it=>CATS.some(c=>c[0]===it.cat)?it.cat:catOf(it.name);
@@ -1978,7 +1979,7 @@ function delLine(oid,docs0){ const o=orders.find(x=>x.id===oid); if(!o||!mine(o.
     if(lastTake){ await db.doc("seats/"+o.seat).delete(); closeSheet() } toast("🗑 انحذف "+o.name+(n>1?" × "+n:""),()=>restoreDocs(keep,seat)); }); }
 function holdOff(t){ let tm=null, ring=null;
   const end=()=>{ if(tm){clearTimeout(tm);tm=null} if(ring){ring.remove();ring=null} lpHold=false; };
-  t.addEventListener("pointerdown",e=>{ if(e.button>0||!OPS()) return; end(); lpHold=true; ring=document.createElement("span"); ring.className="hold"; t.appendChild(ring);
+  t.addEventListener("pointerdown",e=>{ if(e.button>0||!cfg.items[+t.dataset.lp]||!canOff(cfg.items[+t.dataset.lp].name)) return; end(); lpHold=true; ring=document.createElement("span"); ring.className="hold"; t.appendChild(ring);
     anim(ring,[{boxShadow:"inset 0 0 0 0 #ff8077",background:"rgba(255,128,119,0)"},{boxShadow:"inset 0 0 0 5px #ff8077",background:"rgba(255,128,119,.28)"}],{duration:3000,fill:"forwards",easing:"linear"});
     tm=setTimeout(()=>{ tm=null; lpJust=Date.now(); end(); toggleOff(+t.dataset.lp); },RM?600:3000); }); // ٣ ثواني ضغط مطوّل
   ["pointerup","pointerleave","pointercancel"].forEach(x=>t.addEventListener(x,end)); t.addEventListener("contextmenu",e=>e.preventDefault()); }
@@ -1994,7 +1995,7 @@ document.addEventListener("pointerdown",e=>{ const t=e.target.closest&&e.target.
   const end=()=>{ if(tm){clearTimeout(tm);tm=null} t.classList.remove("xhold"); ["pointerup","pointerleave","pointercancel"].forEach(k=>t.removeEventListener(k,end)); };
   ["pointerup","pointerleave","pointercancel"].forEach(k=>t.addEventListener(k,end)); },true);
 document.addEventListener("contextmenu",e=>{ if(e.target.closest&&e.target.closest(".xopt[data-lpo]")) e.preventDefault(); });
-function toggleOff(i,quiet){ if(!OPS()||!cfg.items[i]) return; const items=cfg.items.map((x,k)=>k===i?Object.assign({},x,{off:!x.off}):x), it=items[i];
+function toggleOff(i,quiet){ if(!cfg.items[i]||!canOff(cfg.items[i].name)) return; const items=cfg.items.map((x,k)=>k===i?Object.assign({},x,{off:!x.off}):x), it=items[i];
   try{ if(navigator.vibrate) navigator.vibrate(it.off?[20,40,20]:15) }catch(e){}
   run("cfg",async()=>{ await db.doc("config/menu").update({items}); logIt((it.off?"علّم ":"رجّع ")+it.name+(it.off?" غير متوفر":" متوفر"));
     if(it.off) stampI=i; if(!quiet) toast(it.off?"⛔ "+it.name+" صار غير متوفر":"✅ "+it.name+" رجع متوفر",()=>toggleOff(i,true)); }); }
@@ -2362,6 +2363,7 @@ let me=null, legacy=false, users={}, codeOwners={}, logs=[];
 const P=()=>!!me&&me.role==="partner";
 const CA=()=>!!me&&me.role==="cashier"; // الكاشير: يشتغل مثل الشريك بس بدون الملخص والمستخدمين والسجل والأسعار
 const OPS=()=>P()||CA();
+const canOff=nm=>OPS()||(SEC()&&!!me&&stationOf(nm)===me.station); // v135: كل بسطة تقدر تخلي أصنافها غير متوفرة
 const STL=()=>!!me&&!P()&&me.role==="station"&&[0,1,3,4,5,6,7,8,9,10,11].includes(me.station); // صاحب القسم يشوف سجل قسمه
 const ROLE=u=>u.role==="partner"?"شريك":u.role==="cashier"?"كاشير":u.role==="waiter"?"عامل":u.station===0?"قسم البطاطس":u.station===3?"قسم أحمد":u.station===4?"قسم داوود":u.station===5?"قسم علاء":u.station===6?"قسم منصور":u.station===7?"قسم ليان":u.station===8?"قسم حلا":u.station===9?"قسم فتون":u.station===10?"قسم حسين":u.station===11?"قسم لمار":"قسم الكورن دوق والذرة";
 const PRESET=[["ريان","partner"],["زهير","partner"],["بكري","partner"],["عز الدين","partner"],["سعيد","s0"],["سمعة","s0"],["فادي","s1"]];
@@ -3032,7 +3034,8 @@ const T114=Date.UTC(2026,10,23,19,0); // قبل رفع v114 كان النودل�
 const T126=Date.UTC(2026,10,27,18,20); // قبل رفع v126 كان السينابون عند الترك
 const T130=Date.UTC(2026,11,3,15,50); // v130: الكساديا قبلها كانت تنحسب على الترك
 const T127=Date.UTC(2026,10,28,19,0); // قبل رفع v127 كانت البيتزا عند الترك
-const sgi=(n,at)=>Number(at)>0&&Number(at)<T130&&/ك[اأ]?س[اأ]?دي[اأ]/.test(n)?2:Number(at)>0&&Number(at)<T114&&/نودلز/.test(n)?7:Number(at)>0&&Number(at)<T127&&/بيتزا/.test(n)?2:Number(at)>0&&Number(at)<T126&&/سينابون/.test(n)?SGROUPS.findIndex(x=>x.f("قهوة اليوم")):SGROUPS.findIndex(x=>x.f(n));
+const T135=Date.UTC(2026,11,4,14,55); // v135: البليلة قبلها كانت تنحسب لداوود (يتضبط وقت الرفع)
+const sgi=(n,at)=>Number(at)>0&&Number(at)<T135&&/بليل/.test(n)?SGROUPS.findIndex(x=>x.f("منتو أفغاني")):Number(at)>0&&Number(at)<T130&&/ك[اأ]?س[اأ]?دي[اأ]/.test(n)?2:Number(at)>0&&Number(at)<T114&&/نودلز/.test(n)?7:Number(at)>0&&Number(at)<T127&&/بيتزا/.test(n)?2:Number(at)>0&&Number(at)<T126&&/سينابون/.test(n)?SGROUPS.findIndex(x=>x.f("قهوة اليوم")):SGROUPS.findIndex(x=>x.f(n));
 function summarize(S){ // يحسب أرقام يوم من قائمة حساباته
   const z=()=>({cash:0,card:0,none:0}), g=SGROUPS.map(()=>({})), gp=SGROUPS.map(z), pay=z(), fp=z();
   let VIA={rj:0,bq:0}; let tot=0, discSum=0, compN=0, compV=0, compU=0; const freeN=S.filter(x=>x.type==="free").length, sc=[0,1,2,3,4,5,6,7,8,9,10,11].map(z);
@@ -3198,6 +3201,8 @@ async function loadDay(v){ // يجيب بيانات اليوم المعروض
   }catch(e){ if(v.day!==TODAY&&!v.sales) v.sales=[]; }
   if(view===v) renderSheet();
 }
+const itHide=nm=>{ const q=String((view&&view.iq)||"").trim(), k=view&&view.ifs!=null?view.ifs:-1; return (k>=0&&stationOf(nm)!==k)||(q&&!String(nm).includes(q)); }; // v135: بحث وفلتر في الأصناف
+function itFilter(){ document.querySelectorAll("[data-in]").forEach(r=>{ r.hidden=itHide(r.dataset.in) }) }
 function settingsHtml(){
   const d=draft;
   return `<div class="phead"><div class="meta"><b>الأصناف والأسعار</b><span>التعديل يظهر عند الكل بعد الحفظ</span></div>${xBtn}</div>
@@ -3212,7 +3217,9 @@ function settingsHtml(){
   ${P()?`<div class="set"><div class="row"><label>إعلان الهوت شوكلت عند طلب الزبون</label><button class="${cfg.promo&&cfg.promo.on?"primary":"ghost"}" data-act="promo">${cfg.promo&&cfg.promo.on?"شغّال":"طافي"}</button></div></div>`:""}
   <h2 class="fth">الأصناف <span class="ftc">⭐ ${d.items.filter(i=>i.feat).length} من ${FEATMAX}</span></h2>
   <p class="empty" style="font-size:13.5px">اضغط ⭐ جنب الصنف عشان يطلع في قسم «مميز» عند الزباين. الحد ${FEATMAX} أصناف.</p>
-  <div class="set">${d.items.map((it,i)=>`<div class="row item">
+  <div class="itf"><input id="it-q" type="search" placeholder="🔍 دوّر على صنف…" autocomplete="off" value="${esc(view.iq||"")}">
+    <div class="itfs">${[["الكل",-1],["الترك",2],["البطاطس",0],["فادي",1],["أحمد",3],["داوود",4],["علاء",5],["منصور",6],["ليان",7],["حلا",8],["فتون",9],["حسين",10],["لمار",11]].map(([t,k])=>`<button class="chip ${(view.ifs??-1)===k?"on":""}" data-act="itfs" data-k="${k}">${t}</button>`).join("")}</div></div>
+  <div class="set">${d.items.map((it,i)=>`<div class="row item" data-in="${esc(it.name)}" data-is="${stationOf(it.name)}" ${itHide(it.name)?"hidden":""}>
     <input class="nm" id="i-n-${i}" data-i="${i}" data-k="name" placeholder="اسم الصنف" aria-label="اسم الصنف" value="${esc(it.name)}">
     <input class="pr num" id="i-p-${i}" data-i="${i}" data-k="price" inputmode="decimal" placeholder="السعر" aria-label="السعر" value="${esc(it.price)}">
     <select id="i-c-${i}" data-i="${i}" data-k="cat" aria-label="القسم">${CATS.map(([k,t])=>`<option value="${k}" ${itemCat(it)===k?"selected":""}>${t}</option>`).join("")}</select>
@@ -3231,6 +3238,7 @@ $("shotin").addEventListener("change",async e=>{ const f=e.target.files&&e.targe
       const im=[...document.querySelectorAll("#panel .shp")].pop(); if(im){ anim(im,[{transform:"scale(2.2)",opacity:.3},{transform:"none",opacity:1}],{duration:500,easing:SPRING}); const ok=document.createElement("span"); ok.textContent="✓"; ok.style.cssText="position:absolute;bottom:6px;inset-inline-start:6px;background:var(--green);color:#06210f;border-radius:50%;width:26px;height:26px;display:grid;place-items:center;font-weight:700"; im.appendChild(ok); anim(ok,[{transform:"scale(0)"},{transform:"scale(1.3)"},{transform:"none"}],{duration:420,delay:350,easing:SPRING,fill:"backwards"}); } } } }); // صورة الحضور: وميض كاميرا
 document.addEventListener("input",e=>{
   const t=e.target;
+  if(t.id==="it-q"){ if(view) view.iq=t.value; return itFilter(); }
   if(t.id==="cl-float"||t.id==="cl-count"){ if(!view||view.kind!=="summary") return; view[t.id==="cl-float"?"float":"count"]=t.value;
     const K=closeCalc(summarize((view.day||TODAY)===TODAY?sales:(view.sales||[]))); $("cl-diff").innerHTML=diffPill(K); $("cl-exp").innerHTML=money(K.exp); pop($("cl-diff").firstChild,1.08); return; }
   if(t.id==="x-note"){ if(view&&view.kind==="extras") view.unote=t.value; return; }
@@ -3277,6 +3285,7 @@ document.addEventListener("click",e=>{
   if(["night","hung","qclose","qdetail","qcancel"].includes(a)&&!OPS()) return;
   if(a==="night") return openSheet({kind:"night"});
   if(a==="sticks"){ stickEnsure(); return openSheet({kind:"sticks"}) }
+  if(a==="itfs"){ if(!view) return; view.ifs=+b.dataset.k; document.querySelectorAll("[data-act=itfs]").forEach(x=>x.classList.toggle("on",+x.dataset.k===view.ifs)); return itFilter(); }
   if(a==="lay"){ if(!P()) return; return openSheet({kind:"lay",lay:layArr().slice(),sel:null,dirty:false}) }
   if(view&&view.kind==="lay"&&/^lay/.test(a)){ if(!P()) return; const L=view.lay, re=()=>{ const sc=$("panel").scrollTop; renderSheet(); $("panel").scrollTop=sc };
     if(a==="laycell"){ const i=+b.dataset.i, sel=view.sel;
@@ -3602,7 +3611,7 @@ function refresh(){renderMain(); const ae=document.activeElement, typing=ae&&ae.
 function dead(e){ $("notice").hidden=false;$("notice").textContent="انقطع الاتصال بالبيانات. حدّث الصفحة." }
 const CFG={apiKey:"AIzaSyDL7CEqeKrh5QRFV1xWVma6AcsX4wsHKVo",authDomain:"khuzama-8a568.firebaseapp.com",projectId:"khuzama-8a568",storageBucket:"khuzama-8a568.firebasestorage.app",messagingSenderId:"153820191466",appId:"1:153820191466:web:2c1afd8b1a9bbf56481593"};
 let fdb=null, uid=null;
-const MIG=42, FEATMAX=6; let migrating=false;
+const MIG=43, FEATMAX=6; let migrating=false;
 function migrate(){ // تعديلات قائمة الأصناف، كل خطوة تنفذ مرة وحدة
   const m=cfg.mig||0; if(migrating||m>=MIG) return; migrating=true;
   let items=cfg.items.map(i=>({...i}));
@@ -3679,6 +3688,8 @@ if(m<24&&!items.some(i=>/شاهي\s*مغرب/.test(i.name))) items.push({name:"�
   if(m<40){ const fi=n=>items.findIndex(x=>x.name===n); let j=fi("منتو أفغاني ٧ حبات"); if(j>=0) items.splice(j,1); j=fi("منتو أفغاني ١٥ حبة"); if(j>=0) items[j]={...items[j],name:"منتو أفغاني ١٠ حبات",price:10}; // v130: داوود منتو واحد بس
     j=items.findIndex(x=>/ك[اأ]?س[اأ]?دي[اأ]/.test(x.name)); if(j>=0) items[j]={...items[j],cat:"fd",sub:"main"}; else items.push({name:"كساديا دجاج",price:13,cat:"fd",sub:"main",nw:true});
     [["ساندويتش بريسكت",18,"main"],["كوكيز محشي نوتيلا",11],["كوكيز محشي شوكولاتة بلجيكية",11],["كوكيز محشي تشيز كيك ريد فيلفت",11],["ميني كوكيز كلاسيك ٤ حبات",7],["ميني كوكيز شوكولاتة ٤ حبات",7],["ميني كوكيز ريد فيلفت ٤ حبات",7],["براوني ٥ حبات",6]].forEach(([nm,p,sb])=>{ if(!items.some(x=>x.name===nm)) items.push({name:nm,price:p,cat:sb?"fd":"sweet",...(sb?{sub:sb}:{}),nw:true}); }); } // v130: قسم فادي (الحلا يطلع مع الحلويات)
+  if(m<43) [["كوب قهوة عربي",5,"hl","after:دلة"],["بيتزا نابولي بريسكت",25,"dw","after:بيتزا نابولي بيبروني"]].forEach(([nm,p,c,af])=>{ if(items.some(x=>x.name===nm)) return; const re=af.slice(6), j=items.findIndex(x=>x.name.includes(re)), r=j>=0?items[j]:null; items.splice(j<0?items.length:j+1,0,{name:nm,price:p,cat:(r&&r.cat)||c,...(r&&r.sub?{sub:r.sub}:{}),nw:true}); }); // v135: كوب قهوة عربي (حلا) وبيتزا بريسكت (داوود)
+  if(m<43) items.forEach((x,j)=>{ if(/بليل/.test(x.name)&&x.cat==="dw") items[j]={...x,cat:"hl"}; }); // v135: البليلة صارت عند حلا
   if(m<42) [["طبق هندي كبير",35],["طبق هندي صغير",25],["صحن معجنات كبير",20],["صحن معجنات صغير",10],["شباتي",1]].forEach(([nm,p])=>{ if(!items.some(x=>x.name===nm)) items.push({name:nm,price:p,cat:"ind",sub:"main",nw:true}); }); // v134: الركن الهندي (لمار)
   const layout=m<41?LAY129:(layOk(cfg.layout)?cfg.layout:null); // v129: ١١ و١٢ صاروا فوق ٦ و١٧
   db.doc("config/menu").set({hour:cfg.hour,open:cfg.open,count:cfg.count,items,mig:MIG,...(layout?{layout}:{}),...(cfg.promo?{promo:cfg.promo}:{}),...(cfg.locks?{locks:cfg.locks}:{}),...(typeof cfg.trf==="boolean"?{trf:cfg.trf}:{})}).catch(()=>{migrating=false});
@@ -3747,7 +3758,7 @@ $("gate-form").addEventListener("submit",async e=>{
   }catch(err){ $("gate-msg").textContent=err&&err.code==="permission-denied"?"الرمز غلط":"ما قدرنا نتصل، حاول مرة ثانية"; gdots("bad"); anim($("gate-form"),[{transform:"none"},{transform:"translateX(-12px)"},{transform:"translateX(10px)"},{transform:"translateX(-6px)"},{transform:"none"}],{duration:420}); try{navigator.vibrate&&navigator.vibrate([60,40,60])}catch(x){} setTimeout(()=>{ $("gate-code").value=""; gdots() },DM(900)); }
   $("gate-btn").disabled=false;
 });
-const VER="v134";
+const VER="v135";
 function checkUpdate(){ // لو الجوال فاتح نسخة قديمة محفوظة، يحمّل الجديدة مباشرة
   fetch(location.pathname+"?t="+Date.now(),{cache:"no-store"}).then(r=>r.text()).then(t=>{
     const m=t.match(/const VER="([^"]+)"/);
