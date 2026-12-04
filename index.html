@@ -1743,6 +1743,7 @@ const SECS=[[0,"🍟","البطاطس"],[1,"🌭","الكورن دوق والذ�
 const last8=()=>{ const H=3600000, t=Date.now()+3*H; let e=t-t%(24*H)+8*H; if(t<e) e-=24*H; return e-3*H; }; // آخر ٨ الصبح بتوقيت السعودية
 const LOCK_T0=Date.UTC(2026,9,23,5); // قبل أول ٨ الصبح بعد التحديث: مفتوح لو ما أحد قرر
 const secOpen=st=>{ const r=cfg.locks&&cfg.locks[st]; if(!r) return Date.now()<LOCK_T0; return !!r.open&&Number(r.at)>=last8(); };
+const kzOpen=()=>{ const r=cfg.locks&&cfg.locks.kz; return !r||(!!r.open&&Number(r.at)>=last8()); }; // v136: طلبات الزباين من الجوال (قبل ما يجهز الترك)
 const itemLocked=it=>{ const st=stationOf(it.name); return st>=0&&st!==2&&!secOpen(st); };
 const imgTag=k=>k?`<img class="ph" src="${k}.webp" alt="" decoding="async">`:`<span class="ph none"></span>`;
 function hookahBg(name){ const n=String(name); if(!/معسل/.test(n)) return "";
@@ -2069,17 +2070,18 @@ const ICO={grid:'<rect x="3" y="3" width="7" height="7" rx="1.5"/><rect x="14" y
   shift:'<path d="M12 21s-7-6.2-7-11a7 7 0 0 1 14 0c0 4.8-7 11-7 11z"/><circle cx="12" cy="10" r="2.5"/>',qr:'<rect x="3" y="3" width="7" height="7" rx="1"/><rect x="14" y="3" width="7" height="7" rx="1"/><rect x="3" y="14" width="7" height="7" rx="1"/><path d="M14 14h3v3M21 14v.01M14 21h7v-4"/>'};
 const svgI=k=>`<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${ICO[k]}</svg>`;
 const li=(k,col,t,s,act,sw)=>`<button class="li" data-act="${act}"><span class="ic" style="background:${col}">${svgI(k)}</span><span>${t}${s&&sw==null?`<br><small>${s}</small>`:""}</span>${sw==null?`<i style="color:var(--muted);font-style:normal">‹</i>`:`<small>${s}</small><i class="sw ${sw?"on":""}"></i>`}</button>`;
-function lockChip(){ if(!ready||legacy) return ""; const cl=SECS.filter(([st])=>!secOpen(st)); if(!cl.length) return "";
+function lockChip(){ if(!ready||legacy) return ""; if(!kzOpen()) return `<button class="lockchip" data-act="secs">🔒 طلبات الزباين مقفلة</button>`; const cl=SECS.filter(([st])=>!secOpen(st)); if(!cl.length) return "";
   if(me&&me.role==="station"&&me.station!==2&&!secOpen(me.station)) return `<button class="lockchip" data-act="secs">🔒 قسمك مقفل، كلم الشركاء</button>`;
   return `<button class="lockchip" data-act="secs">🔒 ${cl.length>1?"البطاطس والكورن مقفلين":cl[0][1]+" "+cl[0][2]+" مقفل"}</button>`; }
 function secsHtml(){ const pendN=st=>orders.filter(o=>!isHung(o.seat)&&seats[o.seat]&&seats[o.seat].sid===o.sid&&!o.served&&stationOf(o.name)===st).reduce((a,o)=>a+(Number(o.qty)||1),0);
   const tm=t=>{ const d=new Date(t), h=d.getHours(); return (h%12||12)+":"+String(d.getMinutes()).padStart(2,"0")+(h<12?" ص":" م"); };
   return `<div class="phead"><div class="meta"><b>الأقسام</b><span>${P()?"افتح القسم لما يوصل أصحابه":"الشركاء بس يفتحون ويقفلون"}</span></div>${xBtn}</div>
+  <div class="grp">${(()=>{ const on=kzOpen(), r=cfg.locks&&cfg.locks.kz; return `<div class="li" style="cursor:default"><span class="ic" style="background:${on?"var(--green)":"var(--red)"};font-size:20px">📱</span><span>طلبات الزباين من الجوال<br><small>${on?(r&&r.at&&r.open?"مفتوحة من "+tm(r.at):"مفتوحة"):"مقفلة · الزبون يشوف «نجهّز الحين، الطلبات تفتح قريب»"}</small></span>${P()?`<button class="${on?"ghost":"primary"}" data-act="kzlock" style="min-height:40px;padding:6px 16px">${on?"قفّل":"افتح"}</button>`:`<small>${on?"مفتوحة":"مقفلة"}</small>`}</div>`; })()}</div>
   <div class="grp">${SECS.map(([st,ic,t])=>{ const on=secOpen(st), r=cfg.locks&&cfg.locks[st], pn=pendN(st);
     const sub=on?(r&&r.at?"مفتوح من "+tm(r.at):"مفتوح"):"مقفل · الزباين يشوفونه «يفتح قريب»";
     const lab=sure==="lk:"+st?`فيه ${pn} ما نزل، اضغط مرة ثانية`:on?"قفّل":"افتح";
     return `<div class="li" style="cursor:default"><span class="ic" style="background:${on?"var(--green)":"var(--red)"};font-size:20px">${ic}</span><span>${t}<br><small>${sub}</small></span>${P()?`<button class="${on?"ghost":"primary"}" data-act="lock" data-st="${st}" style="min-height:40px;padding:6px 16px">${lab}</button>`:`<small>${on?"مفتوح":"مقفل"}</small>`}</div>`; }).join("")}</div>
-  <p class="empty" style="text-align:center">الأقسام تنقفل لحالها كل يوم الساعة ٨ الصبح.${P()?" الطلبات اللي قبل القفل تكمل عادي.":""}</p>`; }
+  <p class="empty" style="text-align:center">الأقسام وطلبات الزباين تنقفل لحالها كل يوم الساعة ٨ الصبح.${P()?" الطلبات اللي قبل القفل تكمل عادي.":""}</p>`; }
 function moreHtml(){ const hasW=Object.values(users).some(u=>u.role==="waiter");
   return `<div class="phead"><div class="meta"><b>المزيد</b><span>${esc((me&&me.name)||"")}${me&&me.name?" · "+ROLE(me):""}</span></div>${xBtn}</div>
   <div class="gt">${P()?"الإدارة":"حسابي"}</div><div class="grp">${STL()?li("log","#3b82f6","سجل قسمي","كل حركة في "+({0:"البطاطس",1:"الكورن دوق",3:"قسمك"}[me.station]||"قسمك"),"log"):""}${P()?li("menu","#f59e0b","الأصناف والأسعار","تعديل المنيو","settings")+li("log","#3b82f6","السجل","مين سوّى إيش ومتى","log")+li("users","#8b5cf6","المستخدمين والصلاحيات",legacy?"لسه ما تفعّلوا":"الشباب ورموزهم","who")+(hasW&&!legacy?li("shift","#14b8a6","دوام العمال","الحضور والانصراف","shift"):""):li("me","#8b5cf6","حسابي","رمز الدخول والخروج","who")}</div>
@@ -3325,6 +3327,8 @@ document.addEventListener("click",e=>{
     return run("seat:"+id,async()=>{ await db.doc("seats/"+id).update(t==="hour"?{type:"hour",hours:1}:{type:t}); logIt("غيّر الجلسة "+seatNo(id)+" من "+MODE[s.type]+" إلى "+MODE[t]); toast("الجلسة "+seatNo(id)+" صارت "+MODE[t]+" · نفس وقت البداية") }) }
   if(a==="secs") return openSheet({kind:"secs"});
   if(a==="lockhint"){ if(Date.now()-lpJust<800) return; const it=cfg.items[+b.dataset.i]; const t=it?(SECS.find(x=>x[0]===stationOf(it.name))||[])[2]:""; if(P()) return openSheet({kind:"secs"}); return toast("قسم "+(t||"")+" مقفل الحين. الشركاء يفتحونه"); }
+  if(a==="kzlock"){ if(!P()) return; const on=kzOpen(), locks={...(cfg.locks||{}),kz:{open:!on,at:Date.now(),by:(me&&me.name)||""}};
+    return run("cfg",async()=>{ await db.doc("config/menu").update({locks}); cfg={...cfg,locks}; logIt(on?"قفّل طلبات الزباين":"فتح طلبات الزباين"); renderSheet(); renderMain(); toast(on?"🔒 طلبات الزباين انقفلت":"✅ طلبات الزباين انفتحت"); }) }
   if(a==="lock"){ if(!P()) return; const st=+b.dataset.st, on=secOpen(st), sec=SECS.find(x=>x[0]===st); if(!sec) return;
     if(on){ const pn=orders.filter(o=>!isHung(o.seat)&&seats[o.seat]&&seats[o.seat].sid===o.sid&&!o.served&&stationOf(o.name)===st).length; if(pn&&!arm("lk:"+st)) return; }
     const locks={...(cfg.locks||{}),[st]:{open:!on,at:Date.now(),by:(me&&me.name)||""}};
@@ -3758,7 +3762,7 @@ $("gate-form").addEventListener("submit",async e=>{
   }catch(err){ $("gate-msg").textContent=err&&err.code==="permission-denied"?"الرمز غلط":"ما قدرنا نتصل، حاول مرة ثانية"; gdots("bad"); anim($("gate-form"),[{transform:"none"},{transform:"translateX(-12px)"},{transform:"translateX(10px)"},{transform:"translateX(-6px)"},{transform:"none"}],{duration:420}); try{navigator.vibrate&&navigator.vibrate([60,40,60])}catch(x){} setTimeout(()=>{ $("gate-code").value=""; gdots() },DM(900)); }
   $("gate-btn").disabled=false;
 });
-const VER="v135";
+const VER="v136";
 function checkUpdate(){ // لو الجوال فاتح نسخة قديمة محفوظة، يحمّل الجديدة مباشرة
   fetch(location.pathname+"?t="+Date.now(),{cache:"no-store"}).then(r=>r.text()).then(t=>{
     const m=t.match(/const VER="([^"]+)"/);
