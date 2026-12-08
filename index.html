@@ -3729,7 +3729,7 @@ if(m<24&&!items.some(i=>/شاهي\s*مغرب/.test(i.name))) items.push({name:"�
   db.doc("config/menu").set({hour:cfg.hour,open:cfg.open,count:cfg.count,items,mig:MIG,...(layout?{layout}:{}),...(cfg.promo?{promo:cfg.promo}:{}),...(cfg.locks?{locks:cfg.locks}:{}),...(typeof cfg.trf==="boolean"?{trf:cfg.trf}:{}),...(cfg.lcols?{lcols:cfg.lcols}:{})}).catch(()=>{migrating=false});
 }
 let seat24done=false;
-function seat24(){ // v140: ٢٤ جلسة بـ ٤ أعمدة — تنطبق أول ما تكون كل الجلسات فاضية (عشان الأرقام تتغير)
+function seat24(){ return; // v140e: انلغت زيادة الجلسات — تبقى ١٧
   if(seat24done||!ready||!cfg||!cfg.items||cfg.lcols||(cfg.mig||0)<MIG||!me||!P()) return;
   if(Object.keys(seats).some(k=>!isTake(k))) return;
   seat24done=true; db.doc("config/menu").update({lcols:4,count:24,layout:LAY140}).then(()=>{ try{logIt("الجلسات صارت ٢٤ (٤ أعمدة)")}catch(e){} }).catch(()=>{seat24done=false});
