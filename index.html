@@ -461,6 +461,13 @@ button:active{transform:none}
 .waitchip b,.strip .waitchip b{color:var(--gold);display:inline;font-size:14px;font-family:var(--body)}
 .legend i{border-radius:50%;box-shadow:none;width:10px;height:10px}
 .board{gap:9px}
+.board.b4{gap:6px;max-width:520px}
+.board.b4 .seat{min-height:62px;padding:4px 2px;border-radius:12px}
+.board.b4 .seat .n{font-size:19px;line-height:1.05}
+.board.b4 .seat .st,.board.b4 .seat .tt,.board.b4 .seat .rn{font-size:10px;line-height:1.2}
+.board.b4 .seat.on .tm{font-size:13px;line-height:1.1}
+.board.b4 .seat .dot{min-width:18px;height:18px;font-size:10.5px;inset-block-start:4px;inset-inline-end:4px}
+.board.b4 .seat .callb{font-size:16px;inset-block-start:26px;inset-inline-end:4px}
 .seat{border:1px solid var(--line);background:color-mix(in srgb,var(--surface) 70%,transparent);border-radius:20px;min-height:100px;align-items:center;justify-content:center;text-align:center;isolation:isolate;padding:8px 6px;gap:0}
 .seat .n{font-size:30px;line-height:1.15}
 .seat .st{font-size:12.5px}
@@ -1676,7 +1683,7 @@ const QD=["قطعة حامض حلو","قطعة حامض كهرباء","عود ح
 const EXTRAS=["كتشب","شطة","كوكتيل","حمر","ثوم","كمون","ملح","فلفل أسود","جبنة"];
 const FLAV=["فراولة","حبحب","توت أزرق"];
 const CORN={small:5,big:10}, CODERED={plain:6,flav:12}, REDBULL={plain:15,flav:20}, KINZA={plain:3,ice:5};
-const RX={sh:/^شيبس|سنتوب/,ab:/كرات\s*لحم/,es:/محاشي\s*مصري/,lm:/طبق\s*هندي|معجنات|شباتي/,fd:/^(?!.*بيتزا).*(?:كوكيز\s*محشي|ميني\s*كوكيز|ك[اأ]?س[اأ]?دي[اأ]|بريسكت|براوني)/,bg:/برجر|برقر/,dw:/(^|\s)[اأآ]شك(\s|$)|منت[وو]\s*(كذاب|[اأ]فغاني)|بيتزا/,fries:/^(?!.*كرات).*(بطاطس(?!.*مشوي)|تشي?كن\s*فرايز)/,ah:/^(?!.*فت[ةه]\s*ورق).*(بطاطس.*مشوي|حبش|ورق\s*عنب|كرات(?!\s*لحم)|ملفوف|بصل\s*محشي)/,corn:/ذر[ةه]/,dog:/كورن|كباب/,cr:/كود\s*ري?د/,moj:/موهيتو/,pan:/بان\s*كيك/,rb:/ريد\s*بول/,kz:/كي?نز[ةها]/,st:/ساتي/,pp:/باني\s*بوري/,ly:/سينابون|فرابي|قهو[ةه]\s*تركي|قهو[ةه]\s*حلو|فشار|بشاميل|علب[ةه]\s*حامض|علب[ةه]\s*قمر|^قمر\s*الدين/,hl:/دل[ةه]\s*قهو|كوب\s*قهو[ةه]\s*عربي|بسبوس|فت[ةه]\s*ورق|بليل[ةه]/,ft:/نودلز|[اأإآ]ندومي|حلا\s*طبقات|^ديو$|^ببسي$/};
+const RX={sh:/^شيبس|سنتوب/,ab:/كرات\s*لحم/,es:/محاشي\s*مصري|رز\s*بالحليب/,lm:/طبق\s*هندي|معجنات|شباتي/,fd:/^(?!.*بيتزا).*(?:كوكيز\s*محشي|ميني\s*كوكيز|ك[اأ]?س[اأ]?دي[اأ]|بريسكت|براوني)/,bg:/برجر|برقر/,dw:/(^|\s)[اأآ]شك(\s|$)|منت[وو]\s*(كذاب|[اأ]فغاني)|بيتزا/,fries:/^(?!.*كرات).*(بطاطس(?!.*مشوي)|تشي?كن\s*فرايز)/,ah:/^(?!.*فت[ةه]\s*ورق).*(بطاطس.*مشوي|حبش|ورق\s*عنب|كرات(?!\s*لحم)|ملفوف|بصل\s*محشي)/,corn:/ذر[ةه]/,dog:/كورن|كباب/,cr:/كود\s*ري?د/,moj:/موهيتو/,pan:/بان\s*كيك/,rb:/ريد\s*بول/,kz:/كي?نز[ةها]/,st:/ساتي/,pp:/باني\s*بوري/,ly:/سينابون|فرابي|قهو[ةه]\s*تركي|قهو[ةه]\s*حلو|فشار|بشاميل|علب[ةه]\s*حامض|علب[ةه]\s*قمر|^قمر\s*الدين/,hl:/دل[ةه]\s*قهو|كوب\s*قهو[ةه]\s*عربي|بسبوس|فت[ةه]\s*ورق|بليل[ةه]/,ft:/نودلز|[اأإآ]ندومي|حلا\s*طبقات|^ديو$|^ببسي$/};
 const SATAY={n:5,x:4,opts:["لحم","دجاج","قمبري","صوص لوز","سمبل حار"]}; const SATX=5, satT=n=>RX.st.test(n)?((String(n).match(/لحم|دجاج|[جق]مبري/)||[])[0]||""):""; // وجبات الساتي الثلاث، والسيخ الزايد من نفس النوع بـ٥ // ساتي علاء: ٥ أسياخ، والسيخ الزايد بـ٤
 const CATS=[["hot","المشروبات الحارة"],["cold","المشروبات الباردة"],["hookah","المعسلات"],["fries","البطاطس"],["corn","كورن دوق وذرة"],["ah","الحبش والبطاطس المشوية وورق العنب"],["dw","الأشك (داوود)"],["al","الساتي (علاء)"],["pp","باني بوري (منصور)"],["ly","قسم ليان"],["hl","قسم حلا"],["ft","قسم فتون"],["bg","البرجر (حسين)"],["fd","كساديا وبريسكت (فادي)"],["ind","الركن الهندي (لمار)"],["sh","الشيبس"],["ab","كرات اللحم (عبدالله)"],["es","المحاشي (إسراء)"],["nuts","المكسرات"],["sweet","الحلا"],["games","الألعاب"],["other","أخرى"]];
 function catOf(name){ // تخمين القسم من الاسم، للأصناف اللي ما لها قسم محفوظ
@@ -1710,7 +1717,7 @@ function icon(name){ const n=String(name); if(RX.st.test(n)) return "🍢"; if(R
   return "🍽️"; }
 const NPS=new Set("ashak balila baloot basbousa bechamel cheeseballs cheesemango cheesestraw cinnabon codered coffee cookies corn corncheetos corndog dallah dallahc dew fatteh frappe fries habash hookah hotchoc ice icedcoffee indshrimp jakaro karkade kcola kebabc kebabl kinza layers lemontea malfouf matcha mojito mtea noodles nuts onion pancake panipuri peachtea pepsi popcorn qamar qbox redbull satay sofa spuds sweetcof tea turkhaz turkish waraq water".split(" "));
 function photo(name){ const p=photo1(name); return p&&!/^n_/.test(p)&&NPS.has(p)?"n_"+p:p; } // v120: صور تطبيقنا نفس صور المنيو الجديدة
-function photo1(name){ const n=String(name); if(RX.sh.test(n)) return /دوريتوس/.test(n)?"n_chdoritos":/شيتوس/.test(n)?"n_chcheetos":/تيكيتا/.test(n)?"n_chtikita":/ماكس|ليز/.test(n)?"n_chlays":""; if(RX.ab.test(n)) return "n_meatball"; if(RX.es.test(n)) return "n_mahashi"; if(/كوب\s*قهو[ةه]\s*عربي/.test(n)) return "n_arcup"; if(RX.lm.test(n)) return /كبير/.test(n)&&/هندي/.test(n)?"n_indbig":/هندي/.test(n)?"n_indsmall":/معجنات/.test(n)?"n_pastry":"n_chapati"; if(RX.fd.test(n)) return /نوتيلا/.test(n)?"n_cknutella":/محشي.*بلجيك/.test(n)?"n_ckbelg":/محشي.*ريد/.test(n)?"n_ckrv":/ميني.*كلاسيك/.test(n)?"n_mcclassic":/ميني.*شوكو/.test(n)?"n_mcchoc":/ميني.*ريد/.test(n)?"n_mcrv":/براوني/.test(n)?"n_brownie":/بريسكت/.test(n)?"n_brisket":"n_quesadilla"; if(/بسبوس/.test(n)) return "n_basbousa2"; if(/دل[ةه]\s*قهو/.test(n)) return "n_dallahc"; if(/بسبوس/.test(n)) return "n_basbousa"; if(/فت[ةه]\s*ورق/.test(n)) return "n_fatteh"; if(/حلا\s*طبقات/.test(n)) return "n_layers"; if(/وجب[ةه]\s*نودلز/.test(n)) return "n_ndmeal"; if(/برجر|برقر/.test(n)) return /دجاج/.test(n)?"n_burgerchk":"n_burgerbeef"; if(/بيتزا/.test(n)) return /بيبر/.test(n)?"n_pizzapep":/بريسكت/.test(n)?"n_pizzabrisket":/دجاج/.test(n)?"n_pizzachk":/لحم/.test(n)?"n_pizzabeef":"n_pizzamarg"; if(/[اأإآ]ندومي.*(سادة|خضار)/.test(n)) return "n_indveg"; if(/[اأإآ]ندومي.*ربيان/.test(n)) return "n_indshrimp"; if(/^ديو$/.test(n)) return "n_dew"; if(/^ببسي$/.test(n)) return "n_pepsi"; if(/[اأإآ]ندومي/.test(n)) return "n_noodles"; if(/نودلز.*خضار/.test(n)) return "n_ndveg"; if(/كباب.*دجاج/.test(n)) return "n_kebabc"; if(/كباب/.test(n)) return "n_kebabl"; if(/بشاميل/.test(n)) return "n_bechamel"; if(/فرابي/.test(n)) return "n_frappe"; if(/قهو[ةه]\s*تركي.*بندق/.test(n)) return "n_turkhaz"; if(/قهو[ةه]\s*تركي/.test(n)) return "n_turkish"; if(/قهو[ةه]\s*حلو/.test(n)) return "n_sweetcof"; if(/نودلز/.test(n)) return "n_noodles"; if(/فشار/.test(n)) return "n_popcorn"; if(/ملفوف/.test(n)) return "n_malfouf"; if(/بصل\s*محشي/.test(n)) return "n_onion"; if(RX.pp.test(n)) return "n_panipuri"; if(/كرات/.test(n)) return "n_cheeseballs"; if(/سينابو?ن/.test(n)) return "n_cinnabon"; if(RX.st.test(n)) return "n_satay"; if(/هوت\s*شوك|كوكومون|cocoamon/i.test(n)) return "n_hotchoc"; if(/[آا]يس\s*تي.*ليمون/.test(n)) return "n_lemontea"; if(/[آا]يس\s*تي/.test(n)) return "peachtea"; if(/بليل/.test(n)) return "n_balila"; if(RX.dw.test(n)) return "ashak"; // صورة الصنف من مجلد img
+function photo1(name){ const n=String(name); if(RX.sh.test(n)) return /دوريتوس/.test(n)?"n_chdoritos":/شيتوس/.test(n)?"n_chcheetos":/تيكيتا/.test(n)?"n_chtikita":/ماكس|ليز/.test(n)?"n_chlays":""; if(RX.ab.test(n)) return "n_meatball"; if(/رز\s*بالحليب/.test(n)) return ""; // صورة n_rzhalib لاحقاً if(RX.es.test(n)) return "n_mahashi"; if(/كوب\s*قهو[ةه]\s*عربي/.test(n)) return "n_arcup"; if(RX.lm.test(n)) return /كبير/.test(n)&&/هندي/.test(n)?"n_indbig":/هندي/.test(n)?"n_indsmall":/معجنات/.test(n)?"n_pastry":"n_chapati"; if(RX.fd.test(n)) return /نوتيلا/.test(n)?"n_cknutella":/محشي.*بلجيك/.test(n)?"n_ckbelg":/محشي.*ريد/.test(n)?"n_ckrv":/ميني.*كلاسيك/.test(n)?"n_mcclassic":/ميني.*شوكو/.test(n)?"n_mcchoc":/ميني.*ريد/.test(n)?"n_mcrv":/براوني/.test(n)?"n_brownie":/بريسكت/.test(n)?"n_brisket":"n_quesadilla"; if(/بسبوس/.test(n)) return "n_basbousa2"; if(/دل[ةه]\s*قهو/.test(n)) return "n_dallahc"; if(/بسبوس/.test(n)) return "n_basbousa"; if(/فت[ةه]\s*ورق/.test(n)) return "n_fatteh"; if(/حلا\s*طبقات/.test(n)) return "n_layers"; if(/وجب[ةه]\s*نودلز/.test(n)) return "n_ndmeal"; if(/برجر|برقر/.test(n)) return /دجاج/.test(n)?"n_burgerchk":"n_burgerbeef"; if(/بيتزا/.test(n)) return /بيبر/.test(n)?"n_pizzapep":/بريسكت/.test(n)?"n_pizzabrisket":/دجاج/.test(n)?"n_pizzachk":/لحم/.test(n)?"n_pizzabeef":"n_pizzamarg"; if(/[اأإآ]ندومي.*(سادة|خضار)/.test(n)) return "n_indveg"; if(/[اأإآ]ندومي.*ربيان/.test(n)) return "n_indshrimp"; if(/^ديو$/.test(n)) return "n_dew"; if(/^ببسي$/.test(n)) return "n_pepsi"; if(/[اأإآ]ندومي/.test(n)) return "n_noodles"; if(/نودلز.*خضار/.test(n)) return "n_ndveg"; if(/كباب.*دجاج/.test(n)) return "n_kebabc"; if(/كباب/.test(n)) return "n_kebabl"; if(/بشاميل/.test(n)) return "n_bechamel"; if(/فرابي/.test(n)) return "n_frappe"; if(/قهو[ةه]\s*تركي.*بندق/.test(n)) return "n_turkhaz"; if(/قهو[ةه]\s*تركي/.test(n)) return "n_turkish"; if(/قهو[ةه]\s*حلو/.test(n)) return "n_sweetcof"; if(/نودلز/.test(n)) return "n_noodles"; if(/فشار/.test(n)) return "n_popcorn"; if(/ملفوف/.test(n)) return "n_malfouf"; if(/بصل\s*محشي/.test(n)) return "n_onion"; if(RX.pp.test(n)) return "n_panipuri"; if(/كرات/.test(n)) return "n_cheeseballs"; if(/سينابو?ن/.test(n)) return "n_cinnabon"; if(RX.st.test(n)) return "n_satay"; if(/هوت\s*شوك|كوكومون|cocoamon/i.test(n)) return "n_hotchoc"; if(/[آا]يس\s*تي.*ليمون/.test(n)) return "n_lemontea"; if(/[آا]يس\s*تي/.test(n)) return "peachtea"; if(/بليل/.test(n)) return "n_balila"; if(RX.dw.test(n)) return "ashak"; // صورة الصنف من مجلد img
   if(/^(?!علب).*قمر\s*الدين/.test(n)) return "qamar"; if(/علب[ةه]\s*قمر/.test(n)) return "qbox"; if(/^علب[ةه]\s*حامض/.test(n)) return "qbox";
   if(RX.ah.test(n)) return /حبش/.test(n)?AHIMG.habash:/عنب/.test(n)?AHIMG.waraq:AHIMG.spuds;
   if(/جلس[ةه]\s*زياد/.test(n)) return "sofa"; if(/كاس[ةه]\s*ثلج|^ثلج/.test(n)) return "ice";
@@ -1770,7 +1777,7 @@ function menuHtml(){ // v120: الأقسام على الجنب، والأصنا�
 const fillH=(rows,reserve,min=96)=>`max(${min}px, calc((100dvh - ${reserve+140}px) / ${Math.max(1,rows)}))`; // البلاطات تملى الشاشة
 const itemCat=it=>CATS.some(c=>c[0]===it.cat)?it.cat:catOf(it.name);
 function specFor(name){ // الأصناف اللي لها اختيارات، حسب الاسم
-  { const n=String(name); if(RX.sh.test(n)&&!/سنتوب/.test(n)) return {k:"chp",title:"اختر الصوصات والإضافات · صوص الجبن بريال",opts:CHP,all:true,split:5,paid:{0:CHPX}}; if(RX.ab.test(n)) return null; }
+  { const n=String(name); if(/رز\s*بالحليب/.test(n)) return {k:"rzb",title:"الإضافات · مجانية",opts:RZB,all:true}; if(RX.sh.test(n)&&!/سنتوب/.test(n)) return {k:"chp",title:"اختر الصوصات والإضافات · صوص الجبن بريال",opts:CHP,all:true,split:5,paid:{0:CHPX}}; if(RX.ab.test(n)) return null; }
   if(RX.es.test(String(name))) return {k:"mh",title:"اختر نوع (١٠ حبات) أو نوعين (٥ و٥)",opts:MH,pick:2};
   if(/طبق\s*هندي/.test(String(name))){ const sm=/صغير/.test(String(name)); return {k:"ind",title:(sm?"اختر ٣ أطباق":"فيه الخمسة أطباق")+" · مع شباتي وسلطة لبن · الشباتي الزيادة بريال",opts:sm?IND:[],pick:sm?3:0,xs:"شباتي",xp:INDX,xl:"شباتي زيادة"}; }
   const n=String(name); if(RX.bg.test(n)) return {k:"bg",title:"سنقل أو دبل · ساندويتش أو وجبة · الجبن بريال",opts:BGX,all:true,paid:{2:BGP.ch}}; if(/بيتزا/.test(n)) return {k:"bch",title:"فلفل مجروش؟ · مجاني",opts:["فلفل مجروش"],all:true}; if(/نودلز|[اأإآ]ندومي/.test(n)) return {k:"nd",title:"صحن أو وجبة · والإضافات مجانية",opts:ND,all:true}; if(/فت[ةه]\s*ورق/.test(n)) return {k:"ftx",title:"اختر الإضافات · مجانية",opts:FTX,all:true}; if(/كباب/.test(n)) return {k:"kb",title:"اختر الإضافات · مجانية",opts:KB,all:true}; if(RX.ly.test(n)&&/تركي/.test(n)) return {k:"tk",title:"اختر السكر",opts:["سادة","وسط","حلو"],one:true}; if(/فشار/.test(n)) return {k:"pop",title:"اختر اللون",opts:["أحمر","أصفر","أخضر"],one:true}; if(RX.pp.test(n)) return {k:"pp",title:"اختر حشوة وحدة · والصوصات مجانية",opts:["حشوة بليلة وحمص","حشوة ورق عنب","تمر هندي","حار","شطة"]}; if(/كرات/.test(n)) return {k:"cb",title:"اختر الصوصات · مجانية",excl:"بدون صوص",opts:["صوص الكوكتيل","سبايسي كوكتيل","كوكتيل بالثوم","صوص السومطرا","سويت شيلي","كتشب"]};
@@ -1804,6 +1811,7 @@ function resolve(spec,it,v){ // يحوّل الاختيار إلى اسم وسع
   if(spec.k==="nd"){ const mm=/^m/.test(v.size||""), dr=mm?NDD[(String(v.size).match(/^m(\d)$/)||[])[1]]||"":"", ad=extrasNote(v.sel,ND); return {...base,price:base.price+(mm?NDX[NDD.indexOf(dr)]||3:0),note:mm?"وجبة ("+(dr||"؟")+") + "+ad:ad,ok:!mm||!!dr}; }
   if(spec.k==="ftx") return {...base,note:extrasNote(v.sel,FTX)};
   if(spec.k==="qd"){ const c=spec.opts.map((_,i)=>v.sel.filter(x=>x===i).length), N=c.reduce((a,b)=>a+b,0); return {...base,price:N/2,note:N?N+" حبات: "+spec.opts.map((o,i)=>c[i]?c[i]+" "+o:"").filter(Boolean).join("، "):"",ok:N>0&&N%2===0}; }
+  if(spec.k==="rzb") return {...base,note:extrasNote(v.sel,RZB)};
   if(spec.k==="chp") return {...base,price:base.price+(v.sel.includes(0)?CHPX:0),note:chpNote(v.sel)};
   if(spec.k==="mh"){ const on2=v.sel.map(i=>spec.opts[i]).filter(Boolean); return {...base,note:on2.length===1?"١٠ "+on2[0]:on2.length===2?"٥ "+on2[0]+" + ٥ "+on2[1]:"",ok:on2.length>=1&&on2.length<=2}; }
   if(spec.k==="ind"){ const c=Number(v.xn)||0; return {...base,price:base.price+c*INDX,note:[spec.pick?on.join("، "):"",c?"+ "+c+" شباتي زيادة":""].filter(Boolean).join(" "),ok:!spec.pick||on.length===spec.pick}; }
@@ -1837,6 +1845,7 @@ function menuPrice(it){
 const BCH=["شطة"]; // إضافة البشاميل
 const IND=["دجاج تكا","رز برياني","مسالا روبيان","مسالا دجاج مع بطاطس","عدس"], INDX=1; // الركن الهندي (لمار): الكبير فيه الخمسة، والصغير يختار ٣ · الشباتي الزيادة بريال
 function chpNote(sel){ const n=extrasNote(sel.filter(i=>i>0).map(i=>i-1),CHP.slice(1)); return sel.includes(0)?n+" + صوص جبن":n; }
+const RZB=["جوز هند","مكسرات","زبيب"]; // v140: رز بالحليب (إسراء) إضافات مجانية
 const CHP=["صوص جبن","كوكتيل","كتشب","مايونيز","شطة","دجاج","بطاطس","ذرة","سلطة","جزر","خيار"], CHPX=1; // v139: قسم شيبس · صوص الجبن بريال
 const MH=["ورق عنب","ملفوف","فلفل رومي","كوسة","باذنجان"]; // v138: محاشي إسراء · نوع واحد ١٠ حبات أو نوعين ٥ و٥
 const CHEESE=1; // الجبنة على البطاطس المقلية بريال
@@ -2140,7 +2149,7 @@ function prefill(sp,o){ // يرجّع اختيارات الصنف المسجل �
     if(b.startsWith("كل شي")){ const ex=b.includes("ما عدا")?b.split("ما عدا")[1]:""; sp.opts.forEach((x,i)=>{ if(!ex.includes(x)) v.sel.push(i) }) } else if(b!=="بدون إضافات") sp.opts.forEach((x,i)=>{ if(b.includes(x)) v.sel.push(i) }); return v }
   if(sp.k==="chp"){ const c=/\+ صوص جبن$/.test(sn), b=sn.replace(/\s*\+ صوص جبن$/,""), f=CHP.slice(1);
     if(b.startsWith("كل شي")){ const ex=b.includes("ما عدا")?b.split("ما عدا")[1]:""; f.forEach((x,i)=>{ if(!ex.includes(x)) v.sel.push(i+1) }) } else if(b!=="بدون إضافات") f.forEach((x,i)=>{ if(b.includes(x)) v.sel.push(i+1) }); if(c) v.sel.push(0); return v }
-  if(sp.k==="nd"||sp.k==="ftx"||sp.k==="bch"){ let b=sn; const m=b.match(/^وجبة \((.+?)\) \+ (.*)$/); if(m){ const k=NDD.indexOf(m[1]); v.size="m"+(k>=0?k:""); b=m[2]; }
+  if(sp.k==="nd"||sp.k==="ftx"||sp.k==="bch"||sp.k==="rzb"){ let b=sn; const m=b.match(/^وجبة \((.+?)\) \+ (.*)$/); if(m){ const k=NDD.indexOf(m[1]); v.size="m"+(k>=0?k:""); b=m[2]; }
     if(b.startsWith("كل شي")){ const ex=b.includes("ما عدا")?b.split("ما عدا")[1]:""; sp.opts.forEach((x,i)=>{ if(!ex.includes(x)) v.sel.push(i) }) } else if(b!=="بدون إضافات") sp.opts.forEach((x,i)=>{ if(b.includes(x)) v.sel.push(i) }); return v }
   if(sp.excl&&sn===sp.excl){ v.ex=true; return v }
   if(sp.k==="fries"){ const ci=EXTRAS.length-1, c=/(^|\+ )جبنة( بس)?$/.test(sn), b=sn.replace(/\s*\+ جبنة$/,"").replace(/^جبنة بس$/,"بدون إضافات"), f=EXTRAS.slice(0,ci);
@@ -2253,8 +2262,10 @@ const peBtn=(attrs)=>P()?`<button class="pe" ${attrs} aria-label="تعديل ا�
 
 /* ---------- الرئيسية ---------- */
 const LAY0=[5,6,17,4,7,16,3,8,15,2,9,14,1,10,13,0,11,12]; // الترتيب القديم، صف صف من اليسار (0 = خانة فاضية)
-const LAY129=[0,6,17,5,7,16,4,8,15,3,9,14,2,10,13,1,11,12]; // v132: العمود الأيسر نزل صف، و١ صار جنب ١١ (حسب رسمة بكري)
-const layOk=L=>Array.isArray(L)&&L.length>0&&L.length%3===0&&L.length<=90&&L.every(n=>Number.isInteger(n)&&n>=0&&n<=60)&&new Set(L.filter(n=>n>0)).size===L.filter(n=>n>0).length;
+const LAY129=[0,6,17,5,7,16,4,8,15,3,9,14,2,10,13,1,11,12];
+const LAY140=[0,0,17,18, 5,6,16,19, 4,7,15,20, 3,8,14,21, 2,9,13,22, 1,10,12,23, 0,0,11,24]; // v140: ٢٤ جلسة، ٤ أعمدة، ترقيم متعرّج (اليسار ↑ الجديد ↓ النص ↑ اليمين ↓) // v132: العمود الأيسر نزل صف، و١ صار جنب ١١ (حسب رسمة بكري)
+const LCOLS=()=>{ const c=Number(cfg&&cfg.lcols); return c>=3&&c<=5?c:3 }; // v140: عدد أعمدة الجلسات (٣ أو ٤)
+const layOk=(L,W)=>Array.isArray(L)&&L.length>0&&L.length%(W||LCOLS())===0&&L.length<=90&&L.every(n=>Number.isInteger(n)&&n>=0&&n<=60)&&new Set(L.filter(n=>n>0)).size===L.filter(n=>n>0).length;
 const layArr=()=>layOk(cfg&&cfg.layout)?cfg.layout:LAY0; // v129: الترتيب ينحفظ في المنيو ويتغير من «ترتيب الجلسات»
 function allSeatIds(){ // null = خانة فاضية تحفظ مكانها في الشبكة
   const L=layArr(), inL=new Set(L.filter(n=>n>0)), live=n=>n>0&&(n<=cfg.count||seats[sid(n)]);
@@ -2268,7 +2279,7 @@ function layHtml(){ const L=view.lay, sel=view.sel, outs=[]; for(let i=1;i<=cfg.
   const cell=(n,i)=>`<button class="lyc${n?"":" e"}${sel===i?" on":""}" data-act="laycell" data-i="${i}">${n?`<b class="num">${n}</b>`:`<small>فاضي</small>`}</button>`;
   return `<div class="phead"><div class="meta"><b>ترتيب الجلسات</b><span>نفس شكل الجلسات على الأرض</span></div>${xBtn}</div>
   <p class="empty">${sel==null?"اضغط جلسة، بعدين اضغط المكان اللي تبغاه. لو فيه جلسة تتبادل معها، ولو فاضي تنتقل له.":"<b style=\"color:var(--ink)\">"+(typeof sel==="string"?"جلسة "+sel.slice(1):"جلسة "+(L[sel]||"—"))+"</b> · اضغط المكان الجديد"}</p>
-  <div class="lyg">${L.map(cell).join("")}</div>
+  <div class="lyg" style="grid-template-columns:repeat(${LCOLS()},1fr)">${L.map(cell).join("")}</div>
   ${outs.length?`<div class="gt" style="margin-top:12px">جلسات برا الشبكة</div><div class="lyg">${outs.map(n=>`<button class="lyc${sel==="x"+n?" on":""}" data-act="layout" data-n="${n}"><b class="num">${n}</b></button>`).join("")}</div>`:""}
   <div class="lyb"><button class="ghost" data-act="layrow" data-w="top">+ صف فوق</button><button class="ghost" data-act="layrow" data-w="bot">+ صف تحت</button><button class="ghost" data-act="laytrim">شيل الصفوف الفاضية</button></div>
   <button class="primary wide" data-act="laysave" ${view.dirty?"":"disabled"}>احفظ الترتيب</button>
@@ -2521,14 +2532,14 @@ const openRow=id=>{const c=liveOpen(id); if(!c) return ""; const m=Math.floor((D
   return `<div class="callrow oreq"><span class="e">🪑</span><span class="t"><b>جلسة ${seatNo(id)}</b> يبغى يفتح الجلسة <em class="cmsg">${MODEN(c)} · ${MODEN(c)==="ساعة"?cfg.hour:cfg.open} ريال</em><small class="num">${m<1?"الحين":"قبل "+m+" د"} · من الباركود الملصوق</small></span><span class="ob"><button class="primary" data-act="oreqok" data-id="${esc(id)}">افتحها</button><button class="ghost" data-act="oreqno" data-id="${esc(id)}">رفض</button></span></div>`};
 function tile(id){ const h=tile0(id), c=C()&&liveCall(id); return c?h.replace('class="seat on','class="seat on calling').replace(/<\/button>$/,`<span class="callb">${callInfo(c)[0]}</span></button>`):h; }
 /* v69: الجلسات المشبوكة جنب بعض تصير مستطيل واحد في الرئيسية */
-function boardHtml(cells){ const pos={}; cells.forEach((id,i)=>{ if(id) pos[id]=[Math.floor(i/3)+1,i%3+1] });
+function boardHtml(cells){ const W=LCOLS(), pos={}; cells.forEach((id,i)=>{ if(id) pos[id]=[Math.floor(i/W)+1,i%W+1] });
   const merged={}, skip=new Set();
   Object.keys(seats).forEach(p=>{ if(isTake(p)||linkTo(p)) return; const L=linkedOf(p); if(!L.length) return; const g=[p,...L];
     if(!g.every(x=>pos[x])) return; const R=g.map(x=>pos[x][0]), C=g.map(x=>pos[x][1]);
     const r0=Math.min(...R), r1=Math.max(...R), c0=Math.min(...C), c1=Math.max(...C);
     if((r1-r0+1)*(c1-c0+1)!==g.length) return; // مو جنب بعض: تبقى مربعات منفصلة مثل قبل
     merged[p]={r0,r1,c0,c1,g}; L.forEach(x=>skip.add(x)); });
-  return cells.map((id,i)=>{ const at=`grid-row:${Math.floor(i/3)+1};grid-column:${i%3+1}`;
+  return cells.map((id,i)=>{ const at=`grid-row:${Math.floor(i/W)+1};grid-column:${i%W+1}`;
     if(!id) return `<span style="${at}"></span>`; if(skip.has(id)) return "";
     const m=merged[id]; if(!m) return place(tile(id),at);
     let h=tile0(id); const c=C()&&m.g.map(liveCall).find(Boolean);
@@ -2580,7 +2591,7 @@ function renderMain(){
   const pend=groupOrders(orders.filter(o=>!isHung(o.seat)&&seats[o.seat]&&seats[o.seat].sid===o.sid&&!o.served).sort((a,b)=>a.at-b.at));
   const cnt=l=>l.reduce((a,g)=>a+g.q,0);
   $("strip").innerHTML=`<span class="stats num">${busy.length} مشغولة · ${ids.length-busy.length} فاضية${cnt(pend)?` · <b>${cnt(pend)} ما نزل</b>`:""}</span>`+(OPS()&&!legacy?`<button class="waitchip" data-act="wl">⏳ انتظار <b class="num">${waitlist.length}</b></button>`:"")+lockChip();
-  $("board").innerHTML=!ready?Array.from({length:15},()=>`<span class="seat sk"></span>`).join(""):boardHtml(cells); // وقت التحميل: أشكال رمادية تلمع
+  $("board").style.gridTemplateColumns=`repeat(${LCOLS()},minmax(0,1fr))`; $("board").classList.toggle("b4",LCOLS()>3); $("board").innerHTML=!ready?Array.from({length:15},()=>`<span class="seat sk"></span>`).join(""):boardHtml(cells); // وقت التحميل: أشكال رمادية تلمع
   if(ready&&!renderMain.ent){ renderMain.ent=1; stagger($("board").children); $("board").querySelectorAll(".fill").forEach(f=>anim(f,[{height:"0%"},{height:f.style.height}],{duration:900,delay:200})); }
   if(renderMain.js){ const el=$("board").querySelector(`[data-id="${renderMain.js}"]`); if(el&&seats[renderMain.js]){ renderMain.js=null; pop(el,1.08); const f=el.querySelector(".fill"); if(f) anim(f,[{height:"0%"},{height:f.style.height}],{duration:900});
       if(!RM){ const r=el.getBoundingClientRect(), d=Math.hypot(r.width,r.height)*2, c=document.createElement("span"); c.style.cssText=`position:absolute;left:50%;top:50%;width:${d}px;height:${d}px;border-radius:50%;background:var(--c);opacity:.5;transform:translate(-50%,-50%) scale(0);z-index:-1;pointer-events:none`; el.appendChild(c); const a2=anim(c,[{transform:"translate(-50%,-50%) scale(0)",opacity:.6},{transform:"translate(-50%,-50%) scale(1)",opacity:0}],{duration:900}); if(a2) a2.onfinish=()=>c.remove(); } } } // بداية جلسة: دائرة تكبر وتلوّن الجلسة
@@ -3307,10 +3318,10 @@ document.addEventListener("click",e=>{
       if(typeof sel==="string"){ const n=+sel.slice(1); L[i]=n; view.sel=null; view.dirty=true; return re() } // من برا الشبكة: اللي كان هنا يطلع برا
       if(sel===i){ view.sel=null; return re() } [L[sel],L[i]]=[L[i],L[sel]]; view.sel=null; view.dirty=true; return re() }
     if(a==="layout"){ const k="x"+b.dataset.n; view.sel=view.sel===k?null:k; return re() }
-    if(a==="layrow"){ const z=[0,0,0]; if(b.dataset.w==="top") L.unshift(...z); else L.push(...z); if(typeof view.sel==="number"&&b.dataset.w==="top") view.sel+=3; view.dirty=true; return re() }
-    if(a==="laytrim"){ const out=[]; for(let r=0;r<L.length;r+=3){ const row=L.slice(r,r+3); if(row.some(Boolean)) out.push(...row) } view.lay=out.length?out:[0,0,0]; view.sel=null; view.dirty=true; return re() }
-    if(a==="layreset"){ view.lay=LAY0.slice(); view.sel=null; view.dirty=true; return re() }
-    if(a==="laysave"){ const out=[]; for(let r=0;r<L.length;r+=3){ const row=L.slice(r,r+3); if(row.some(Boolean)||out.length) out.push(...row) } while(out.length>3&&!out.slice(-3).some(Boolean)) out.splice(-3);
+    if(a==="layrow"){ const W=LCOLS(), z=Array(W).fill(0); if(b.dataset.w==="top") L.unshift(...z); else L.push(...z); if(typeof view.sel==="number"&&b.dataset.w==="top") view.sel+=W; view.dirty=true; return re() }
+    if(a==="laytrim"){ const W=LCOLS(), out=[]; for(let r=0;r<L.length;r+=W){ const row=L.slice(r,r+W); if(row.some(Boolean)) out.push(...row) } view.lay=out.length?out:Array(W).fill(0); view.sel=null; view.dirty=true; return re() }
+    if(a==="layreset"){ view.lay=(LCOLS()===4?LAY140:LAY0).slice(); view.sel=null; view.dirty=true; return re() }
+    if(a==="laysave"){ const W=LCOLS(), out=[]; for(let r=0;r<L.length;r+=W){ const row=L.slice(r,r+W); if(row.some(Boolean)||out.length) out.push(...row) } while(out.length>W&&!out.slice(-W).some(Boolean)) out.splice(-W);
       if(!layOk(out)) return toast("الترتيب فيه مشكلة، رتّبه مرة ثانية");
       return run("cfg",async()=>{ await db.doc("config/menu").update({layout:out}); cfg={...cfg,layout:out}; logIt("غيّر ترتيب الجلسات"); closeSheet(); renderMain(); toast("✓ انحفظ ترتيب الجلسات") }); }
     return }
@@ -3627,7 +3638,7 @@ function refresh(){renderMain(); const ae=document.activeElement, typing=ae&&ae.
 function dead(e){ $("notice").hidden=false;$("notice").textContent="انقطع الاتصال بالبيانات. حدّث الصفحة." }
 const CFG={apiKey:"AIzaSyDL7CEqeKrh5QRFV1xWVma6AcsX4wsHKVo",authDomain:"khuzama-8a568.firebaseapp.com",projectId:"khuzama-8a568",storageBucket:"khuzama-8a568.firebasestorage.app",messagingSenderId:"153820191466",appId:"1:153820191466:web:2c1afd8b1a9bbf56481593"};
 let fdb=null, uid=null;
-const MIG=45, FEATMAX=6; let migrating=false;
+const MIG=46, FEATMAX=6; let migrating=false;
 function migrate(){ // تعديلات قائمة الأصناف، كل خطوة تنفذ مرة وحدة
   const m=cfg.mig||0; if(migrating||m>=MIG) return; migrating=true;
   let items=cfg.items.map(i=>({...i}));
@@ -3711,9 +3722,16 @@ if(m<24&&!items.some(i=>/شاهي\s*مغرب/.test(i.name))) items.push({name:"�
     [["بيتزا لحم",25],["بيتزا دجاج",22]].forEach(([nm,p])=>{ if(!items.some(x=>x.name===nm)) items.splice(j<0?items.length:j+1,0,{name:nm,price:p,cat:(r&&r.cat)||"dw",...(r&&r.sub?{sub:r.sub}:{}),nw:true}); });
     if(!items.some(x=>RX.es.test(x.name))) items.push({name:"محاشي مصرية ١٠ قطع",price:15,cat:"es",sub:"main",nw:true,xoff:["فلفل رومي","كوسة","باذنجان"]}); }
   if(m<45){ [["شيبس دوريتوس",13],["شيبس شيتوس حار نار",13],["شيبس تيكيتا",13],["شيبس ليز ماكس",13],["سنتوب صغير",2]].forEach(([nm,p])=>{ if(!items.some(x=>x.name===nm)) items.push({name:nm,price:p,cat:"sh",sub:"main",nw:true}); }); [["كرات لحم حبة",3],["كرات لحم حبتين",7]].forEach(([nm,p])=>{ if(!items.some(x=>x.name===nm)) items.push({name:nm,price:p,cat:"ab",sub:"main",nw:true}); }); } // v139: قسم شيبس + قسم عبدالله
+  if(m<46&&!items.some(x=>/رز\s*بالحليب/.test(x.name))){ const j=items.findIndex(x=>RX.es.test(x.name)); items.splice(j<0?items.length:j+1,0,{name:"رز بالحليب",price:7,cat:"es",sub:"main",nw:true}); } // v140: رز بالحليب لإسراء
   if(m<42) [["طبق هندي كبير",35],["طبق هندي صغير",25],["صحن معجنات كبير",20],["صحن معجنات صغير",10],["شباتي",1]].forEach(([nm,p])=>{ if(!items.some(x=>x.name===nm)) items.push({name:nm,price:p,cat:"ind",sub:"main",nw:true}); }); // v134: الركن الهندي (لمار)
   const layout=m<41?LAY129:(layOk(cfg.layout)?cfg.layout:null); // v129: ١١ و١٢ صاروا فوق ٦ و١٧
-  db.doc("config/menu").set({hour:cfg.hour,open:cfg.open,count:cfg.count,items,mig:MIG,...(layout?{layout}:{}),...(cfg.promo?{promo:cfg.promo}:{}),...(cfg.locks?{locks:cfg.locks}:{}),...(typeof cfg.trf==="boolean"?{trf:cfg.trf}:{})}).catch(()=>{migrating=false});
+  db.doc("config/menu").set({hour:cfg.hour,open:cfg.open,count:cfg.count,items,mig:MIG,...(layout?{layout}:{}),...(cfg.promo?{promo:cfg.promo}:{}),...(cfg.locks?{locks:cfg.locks}:{}),...(typeof cfg.trf==="boolean"?{trf:cfg.trf}:{}),...(cfg.lcols?{lcols:cfg.lcols}:{})}).catch(()=>{migrating=false});
+}
+let seat24done=false;
+function seat24(){ // v140: ٢٤ جلسة بـ ٤ أعمدة — تنطبق أول ما تكون كل الجلسات فاضية (عشان الأرقام تتغير)
+  if(seat24done||!ready||!cfg||!cfg.items||cfg.lcols||(cfg.mig||0)<MIG||!me||!P()) return;
+  if(Object.keys(seats).some(k=>!isTake(k))) return;
+  seat24done=true; db.doc("config/menu").update({lcols:4,count:24,layout:LAY140}).then(()=>{ try{logIt("الجلسات صارت ٢٤ (٤ أعمدة)")}catch(e){} }).catch(()=>{seat24done=false});
 }
 function listen(){
   db=fdb; $("gate").hidden=true; if(!OPS()&&!W()){ myStation=me.station; mainTab="orders"; }
@@ -3741,11 +3759,11 @@ function listen(){
   } else if(STL()) db.collection("log").where("day","==",TODAY).where("st","==",me.station).onSnapshot(s=>{logs=s.docs.map(d=>d.data());if(view&&view.kind==="log")refresh()},quiet);
   db.doc("config/menu").onSnapshot(d=>{
     const x=d.exists?d.data():null;
-    cfg=x&&Array.isArray(x.items)?{hour:Number(x.hour)||DEFAULTS.hour,open:Number(x.open)||DEFAULTS.open,count:Number(x.count)||DEFAULTS.count,items:x.items,mig:Number(x.mig)||0,promo:x.promo||null,locks:x.locks||null,trf:x.trf,...(layOk(x.layout)?{layout:x.layout}:{})}:DEFAULTS; // v132: الترتيب كان ينشال هنا
+    cfg=x&&Array.isArray(x.items)?{hour:Number(x.hour)||DEFAULTS.hour,open:Number(x.open)||DEFAULTS.open,count:Number(x.count)||DEFAULTS.count,items:x.items,mig:Number(x.mig)||0,promo:x.promo||null,locks:x.locks||null,trf:x.trf,...(Number(x.lcols)>=3?{lcols:Number(x.lcols)}:{}),...(layOk(x.layout,Number(x.lcols)>=3&&Number(x.lcols)<=5?Number(x.lcols):3)?{layout:x.layout}:{})}:DEFAULTS; // v132: الترتيب كان ينشال هنا
     if(!(d.metadata&&d.metadata.fromCache)) migrate();
-    refresh();
+    refresh(); seat24();
   },dead);
-  db.collection("seats").onSnapshot(s=>{seats={}; hungIds=[]; s.docs.forEach(d=>{ if(isHung(d.id)){ Object.defineProperty(seats,d.id,{value:d.data(),enumerable:false,configurable:true}); hungIds.push(d.id) } else seats[d.id]=d.data() }); hungIds.sort((a,b)=>seats[a].startedAt-seats[b].startedAt); ready=true; sweepHung();$("notice").hidden=true;checkTimes();refresh()},dead);
+  db.collection("seats").onSnapshot(s=>{seats={}; hungIds=[]; s.docs.forEach(d=>{ if(isHung(d.id)){ Object.defineProperty(seats,d.id,{value:d.data(),enumerable:false,configurable:true}); hungIds.push(d.id) } else seats[d.id]=d.data() }); hungIds.sort((a,b)=>seats[a].startedAt-seats[b].startedAt); ready=true; sweepHung();$("notice").hidden=true;checkTimes();refresh();seat24()},dead);
   db.collection("orders").onSnapshot(s=>{orders=s.docs.map(d=>Object.assign({id:d.id},d.data()));
     const lc=!!(s.metadata&&s.metadata.hasPendingWrites), vx=voxOrders(lc), fr=scanOrders(lc); if(!sayAll(vx)&&fr) beep([880,1175]); if(fr) toTop(); refresh()},dead);
   db.collection("sales").where("day","==",TODAY).onSnapshot(s=>{sales=s.docs.map(d=>Object.assign({id:d.id},d.data()));if(view&&view.kind==="summary")renderSheet()},dead);
