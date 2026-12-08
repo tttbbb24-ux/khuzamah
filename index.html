@@ -3638,7 +3638,7 @@ function refresh(){renderMain(); const ae=document.activeElement, typing=ae&&ae.
 function dead(e){ $("notice").hidden=false;$("notice").textContent="انقطع الاتصال بالبيانات. حدّث الصفحة." }
 const CFG={apiKey:"AIzaSyDL7CEqeKrh5QRFV1xWVma6AcsX4wsHKVo",authDomain:"khuzama-8a568.firebaseapp.com",projectId:"khuzama-8a568",storageBucket:"khuzama-8a568.firebasestorage.app",messagingSenderId:"153820191466",appId:"1:153820191466:web:2c1afd8b1a9bbf56481593"};
 let fdb=null, uid=null;
-const MIG=46, FEATMAX=6; let migrating=false;
+const MIG=47, FEATMAX=6; let migrating=false;
 function migrate(){ // تعديلات قائمة الأصناف، كل خطوة تنفذ مرة وحدة
   const m=cfg.mig||0; if(migrating||m>=MIG) return; migrating=true;
   let items=cfg.items.map(i=>({...i}));
@@ -3723,6 +3723,7 @@ if(m<24&&!items.some(i=>/شاهي\s*مغرب/.test(i.name))) items.push({name:"�
     if(!items.some(x=>RX.es.test(x.name))) items.push({name:"محاشي مصرية ١٠ قطع",price:15,cat:"es",sub:"main",nw:true,xoff:["فلفل رومي","كوسة","باذنجان"]}); }
   if(m<45){ [["شيبس دوريتوس",13],["شيبس شيتوس حار نار",13],["شيبس تيكيتا",13],["شيبس ليز ماكس",13],["سنتوب صغير",2]].forEach(([nm,p])=>{ if(!items.some(x=>x.name===nm)) items.push({name:nm,price:p,cat:"sh",sub:"main",nw:true}); }); [["كرات لحم حبة",3],["كرات لحم حبتين",7]].forEach(([nm,p])=>{ if(!items.some(x=>x.name===nm)) items.push({name:nm,price:p,cat:"ab",sub:"main",nw:true}); }); } // v139: قسم شيبس + قسم عبدالله
   if(m<46&&!items.some(x=>/رز\s*بالحليب/.test(x.name))){ const j=items.findIndex(x=>RX.es.test(x.name)); items.splice(j<0?items.length:j+1,0,{name:"رز بالحليب",price:7,cat:"es",sub:"main",nw:true}); } // v140: رز بالحليب لإسراء
+  if(m<47) items.forEach((x,j)=>{ if(/رز\s*بالحليب/.test(x.name)&&x.cat!=="sweet") items[j]={...x,cat:"sweet"}; }); // v140b: الرز بالحليب في الحلا والمكسرات (الطلبات لإسراء)
   if(m<42) [["طبق هندي كبير",35],["طبق هندي صغير",25],["صحن معجنات كبير",20],["صحن معجنات صغير",10],["شباتي",1]].forEach(([nm,p])=>{ if(!items.some(x=>x.name===nm)) items.push({name:nm,price:p,cat:"ind",sub:"main",nw:true}); }); // v134: الركن الهندي (لمار)
   const layout=m<41?LAY129:(layOk(cfg.layout)?cfg.layout:null); // v129: ١١ و١٢ صاروا فوق ٦ و١٧
   db.doc("config/menu").set({hour:cfg.hour,open:cfg.open,count:cfg.count,items,mig:MIG,...(layout?{layout}:{}),...(cfg.promo?{promo:cfg.promo}:{}),...(cfg.locks?{locks:cfg.locks}:{}),...(typeof cfg.trf==="boolean"?{trf:cfg.trf}:{}),...(cfg.lcols?{lcols:cfg.lcols}:{})}).catch(()=>{migrating=false});
